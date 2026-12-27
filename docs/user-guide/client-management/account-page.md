@@ -124,6 +124,12 @@ After clicking **Next Step** , your customers can add their custom domain name a
 
 After clicking on **Add Domain** , the domain will be added to your customer's account. All they need to do now is changing the DNS records of this custom domain on their domain registrar.
 
+### Signing In With a Passkey:
+
+When **Use Passwordless Login** is on (**Ultimate Multisite > Settings > Login & Registration**), the login form asks for an email address and offers a **Sign in with a passkey** button. Since v2.19.0, customers do not need to type a username or email first: they click the button and pick one of the passkeys saved on their device, and the browser's own prompt (fingerprint, face or device PIN) signs them in.
+
+If a customer has no passkey, or their browser does not support them, they can use **Email me a login code** and enter the 6-digit code sent to their inbox. Customers can create their first passkey from the prompt on the checkout "Thank you" page. See [The Registration Flow](../configuration/the-registration-flow.md#passwordless-checkout-v2190).
+
 ### Changing Password:
 
 Inside the account dashboard, your customers can also change their password by clicking on **Change Password**.

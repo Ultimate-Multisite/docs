@@ -51,6 +51,10 @@ For a mapping to work, you need to make sure the domain you are planning to map 
 
 To correctly map the domain, you need to add an **A RECORD** on your **DNS** configuration pointing to that **IP address**. DNS management varies greatly between different domain registrars, but there's plenty of tutorials online covering that if you search for " _Creating A Record on XXXX_ " where XXXX is your domain registrar (ex.: " _Creating A Record on_ _GoDaddy_ ").
 
+:::note Using Cloudflare Custom Hostnames
+If your network uses Cloudflare Custom Hostnames, set the **Custom Hostnames Zone ID** and Ultimate Multisite registers each mapped domain for you. The `www` version is registered only when **Ultimate Multisite > Settings > Domain Mapping > Create www Subdomain Automatically?** allows it. See the [Cloudflare integration](../host-integrations/cloudflare.md#cloudflare-custom-hostnames).
+:::
+
 If you find yourself having trouble getting this to work, **contact your domain registrar support** and they will be able to help you with this part.
 
 If you plan to allow your clients to map their own domains, they will have to do the work on this part themselves. Point them towards their registrar support system if they find themselves unable to create the A Record.
