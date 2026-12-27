@@ -19,20 +19,23 @@ The Ultimate AI Connector for Compatible Endpoints integrates OpenAI-compatible 
 - **Per-provider configuration**: Each provider is independently configured with its own credentials and model selection
 - **Card-based settings UI**: Built on stable WordPress 6.9+ Card components (CardBody, CardHeader, CardDivider)
 - **Auto-expand on add**: New provider cards expand automatically so you can fill in the details immediately
+- **Provider presets**: Pick a preset to fill in the endpoint address automatically
+- **Model discovery**: Available models are loaded from the endpoint's `/models` list
+- **Image generation**: Generate images through the WordPress AI Client when the endpoint supports it
 - **Script cache busting**: Provider scripts are cache-busted on plugin update to ensure the latest version is loaded
 
 ## Requirements
 
-- WordPress 5.3 or higher
+- WordPress 7.0 or higher, or WordPress 6.9 with Gutenberg 23.0 or higher
 - PHP 7.4 or higher
-- Ultimate Multisite plugin (active)
+- Ultimate Multisite is not required
 - An OpenAI-compatible API endpoint (self-hosted or third-party)
 
 ## Installation
 
 1. Upload the addon files to your `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Navigate to **Ultimate Multisite → AI Connector** to configure the addon
+3. Navigate to **Settings > Connectors** to configure the addon
 
 ## Configuration
 
@@ -42,15 +45,16 @@ The configuration screen uses a card-based layout where each card represents one
 
 #### Adding a Provider
 
-1. Go to **Ultimate Multisite → AI Connector** in the network admin
+1. Go to **Settings > Connectors** in the admin
 2. Click **Add Provider**
 3. A new provider card appears and expands automatically
-4. Fill in the provider details:
+4. Optionally choose a **provider preset** (available since 2.1.0) to fill in the endpoint address for you
+5. Fill in the provider details:
    - **Provider Name** — a label to identify this provider (e.g. "OpenAI", "Mistral", "Local Ollama")
    - **Endpoint URL** — the base URL of the OpenAI-compatible API (e.g. `https://api.openai.com/v1`)
    - **API Key** — your API key for this provider
    - **Default Model** — the model identifier to use by default for this provider (e.g. `gpt-4o`, `mistral-small`)
-5. Click **Save Settings**
+6. Click **Save Settings**
 
 #### Removing a Provider
 
@@ -59,6 +63,19 @@ Click the **Remove** button on any provider card to delete it. Save settings to 
 #### Reordering Providers
 
 Drag the grip icon (⣿) on the left side of any provider card to reorder it. The order determines fallback priority: requests are sent to the first provider and fall back to subsequent providers if a request fails.
+
+### Model Discovery
+
+The connector reads the endpoint's `/models` list and shows the available models in the settings screen, so you can pick a model instead of typing its ID. If an endpoint does not expose `/models`, enter the model identifier manually.
+
+### Image Generation
+
+When the endpoint supports image generation, the connector makes it available through the WordPress AI Client. It works with endpoints that offer either:
+
+- the OpenAI-style images API, or
+- images returned inside chat completions
+
+With an older AI Client SDK that lacks image support, image generation stays off and text requests keep working. Use connector version 2.2.1 or later, which fixed image generation on WordPress 7.0 and 7.1.
 
 ### Fallback Routing
 
