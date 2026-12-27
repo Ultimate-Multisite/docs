@@ -122,7 +122,7 @@ Do not document these as generally available Theme Builder tools for every insta
 
 To enable additional tools in Theme Builder:
 
-1. Navigate to **Gratis AI Agent → Settings**
+1. Navigate to **AI Agent → Settings**
 2. Go to **Theme Builder → Tools**
 3. Toggle tools on/off as needed
 4. Save settings
@@ -141,7 +141,7 @@ Some tools require permissions:
 
 Configure API keys for tools that require them:
 
-1. Go to **Gratis AI Agent → Settings → API Keys**
+1. Go to **AI Agent → Settings → API Keys**
 2. Enter credentials for each tool
 3. Test connection
 4. Save securely

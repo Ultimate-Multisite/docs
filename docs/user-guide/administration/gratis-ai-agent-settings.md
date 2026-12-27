@@ -1,15 +1,15 @@
 ---
-title: "Gratis AI Agent Settings"
+title: "SD AI Agent Settings"
 sidebar_position: 22
 ---
 
-# Gratis AI Agent Settings
+# SD AI Agent Settings
 
-The **Settings → Advanced** screen in Gratis AI Agent provides administrator-level configuration for backend integrations. This page documents feedback forwarding, search provider keys, managed Superdav service setup, Google Calendar controls, TextBee SMS settings, public/customer chat controls, static documentation imports, calendar SMS reminder setup, and network-wide feature flags.
+The **Settings → Advanced** screen in SD AI Agent provides administrator-level configuration for backend integrations. This page documents feedback forwarding, search provider keys, managed Superdav service setup, Google Calendar controls, TextBee SMS settings, public/customer chat controls, static documentation imports, calendar SMS reminder setup, and network-wide feature flags.
 
 ## Accessing Settings
 
-1. In the WordPress admin, go to **Gratis AI Agent → Settings**.
+1. In the WordPress admin, go to **AI Agent → Settings**.
 2. Click the **Advanced** tab.
 
 ## Feedback Endpoint Configuration
@@ -155,13 +155,43 @@ Superdav AI Agent v1.19.0 adds setup controls for calendar-driven SMS reminder o
 
 Before enabling recurring reminders, send a test reminder to an administrator-owned number, confirm attendee mapping, approve the proposed message, and verify that reminder records prevent duplicate sends.
 
+## Speech
+
+Two-way voice uses managed speech recognition and text-to-speech and is available when the managed service is connected. Speech in embedded public chat is opt-in: enable it per widget, and note that each visitor must grant microphone permission in their browser before voice input works. Without permission, visitors keep using text chat.
+
+## WhatsApp and Telegram Notifications
+
+WhatsApp and Telegram are automation notification channels alongside TextBee SMS. Neither is active by default. Save the channel credentials under **AI Agent → Settings → Advanced**, then pick the channel in an automation. Require Human Approval still applies to sensitive messages. Send a test message to an administrator-owned account before enabling recurring sends.
+
+## Monitor Automations
+
+Monitor automations are opt-in and off by default. When enabled, they wake on site events rather than only on a schedule. Review the approval settings of each Monitor automation before enabling it on a production site.
+
+## Customer Conversations Review
+
+**AI Agent → Customer Conversations** shows public and customer chats for review with privacy safeguards.
+
+| Setting | Default | Description |
+|---|---|---|
+| **Retention** | 7 days | How long reviewable conversation content is kept. Accepts 1 to 90 days; older content is removed automatically. |
+
+Use the shortest retention that meets your review needs, and mention chat review in your site's privacy policy.
+
+## Conversation Trash
+
+Deleting a conversation moves it to Trash. Trashed conversations can be restored until the **Trash retention** period ends, then they are permanently deleted.
+
+## Installing and Updating Advanced
+
+Advanced is a free companion plugin with trusted-developer tools. An administrator installs it separately from sdaiagent.com after confirming the install, and it is then updated from the SD AI update server. It is not distributed through the WooCommerce Marketplace. Install it only on sites where administrators trust the agent with developer tooling.
+
 ## Feature Flags
 
 Also introduced in v1.9.0, the **Settings → Feature Flags** tab provides toggle switches for optional functionality. Each flag is either enabled or disabled network-wide; there is no per-site override at this time.
 
 ### Accessing Feature Flags
 
-1. In the WordPress admin, go to **Gratis AI Agent → Settings**.
+1. In the WordPress admin, go to **AI Agent → Settings**.
 2. Click the **Feature Flags** tab.
 
 ### Access Control Flags
@@ -177,14 +207,14 @@ Also introduced in v1.9.0, the **Settings → Feature Flags** tab provides toggl
 
 | Flag | Default | Description |
 |---|---|---|
-| **Hide "Powered by Gratis AI Agent" Footer** | Off | Removes the branding attribution line shown at the bottom of the chat widget. Recommended for white-label deployments. |
-| **Custom Agent Name** | *(blank)* | Replaces the default "Gratis AI Agent" label in the chat header and admin menu with your own product name. Leave blank to use the default. |
+| **Hide "Powered by SD AI Agent" Footer** | Off | Removes the branding attribution line shown at the bottom of the chat widget. Recommended for white-label deployments. |
+| **Custom Agent Name** | *(blank)* | Replaces the default "SD AI Agent" label in the chat header and admin menu with your own product name. Leave blank to use the default. |
 | **Hide Agent Picker** | Off | When enabled, users cannot switch between the five built-in agents. The current agent is fixed to whatever is configured as the default in Settings → General. |
 | **Use Site Icon as Chat Avatar** | Off | Replaces the default AI icon in the chat widget header with the WordPress site icon (set under Appearance → Customize → Site Identity). |
 
 ### Automation Safety Flags
 
-Superdav AI Agent v1.18.0 introduces human approval gates and reminder records for safer automation runs. These controls may appear in the feature flags or advanced automation settings, depending on the installed package.
+SD AI Agent includes human approval gates and reminder records for safer automation runs. These controls may appear in the feature flags or advanced automation settings, depending on the installed package.
 
 | Flag | Default | Description |
 |---|---|---|
