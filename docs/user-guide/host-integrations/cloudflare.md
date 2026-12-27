@@ -92,8 +92,22 @@ The integration enhances the DNS record display in the Ultimate Multisite admin 
 1. In your Cloudflare dashboard, open the zone for your main domain.
 2. Go to **SSL/TLS > Custom Hostnames**.
 3. Add a fallback origin pointing to your server's IP or hostname.
-4. For each customer domain mapped in Ultimate Multisite, add a Custom Hostname entry in Cloudflare. You can automate this step using the Cloudflare API.
-5. Cloudflare issues and renews TLS certificates for each custom hostname automatically once the customer's DNS is pointed at your network.
+4. Enter the zone's ID in the **Custom Hostnames Zone ID** field of the Cloudflare integration settings, or define it in `wp-config.php`:
+
+   ```php
+   define('WU_CLOUDFLARE_SAAS_ZONE_ID', 'your_custom_hostnames_zone_id');
+   ```
+
+5. Ultimate Multisite now registers each mapped domain as a Custom Hostname in that zone, and removes it when the mapping is deleted. You do not need to add entries by hand.
+6. Cloudflare issues and renews TLS certificates for each custom hostname automatically once the customer's DNS is pointed at your network.
+
+The field is optional. If it is empty, mapped domains are not registered and you must add Custom Hostname entries in Cloudflare yourself (manually or through the Cloudflare API). The API token must be allowed to manage Custom Hostnames in that zone.
+
+#### The www hostname
+
+When a domain is registered, the `www.` version is registered as a second Custom Hostname only if the **Create www Subdomain Automatically?** setting (**Ultimate Multisite > Settings > Domain Mapping**) applies to that domain. The options are **Always** (the default), **Only for main domains**, and **Never**. Deleting the mapping removes both hostnames. You can override the decision per domain with the `wu_cloudflare_should_add_www` filter.
+
+The integration's explainer text lists what it will and will not do for your configuration. With a Custom Hostnames Zone ID set, it reads that custom domains are registered as Custom Hostnames. Without one, it says that this step requires the Zone ID to be configured.
 
 For full API reference, see [Cloudflare Custom Hostnames documentation](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/domain-support/).
 

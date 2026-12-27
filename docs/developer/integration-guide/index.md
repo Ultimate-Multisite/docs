@@ -59,6 +59,24 @@ function track_conversion($payment, $customer, $membership) {
 }
 ```
 
+## Reverse Proxies and CDNs
+
+Since v2.19.0, Ultimate Multisite only trusts forwarding headers (`CF-Connecting-IP`, `X-Forwarded-For`, `X-Real-IP`, `True-Client-IP`) when the connecting peer (`REMOTE_ADDR`) is a trusted proxy. Otherwise the client IP is `REMOTE_ADDR`, so spoofed headers cannot change the IP used for geolocation, rate limits and logs.
+
+Trusted by default: loopback and private ranges, and Cloudflare's edge ranges. If your site sits behind another public CDN or load balancer, add its ranges with the `wu_trusted_proxies` filter (or the `WU_TRUSTED_PROXIES` constant, a comma-separated list or array of IPs/CIDRs). Without this, every visitor appears with the proxy's IP.
+
+```php
+add_filter('wu_trusted_proxies', function ($proxies) {
+    // Example ranges: use the ranges published by your CDN or load balancer.
+    $proxies[] = '203.0.113.0/24';
+    $proxies[] = '2001:db8:1234::/48';
+
+    return $proxies;
+});
+```
+
+The filter receives an array of IP addresses or CIDR ranges and must return one. Return an empty array to always use `REMOTE_ADDR`.
+
 ## Next Steps
 
 - [Custom Gateway Development](./custom-gateway) — Build your own payment gateway
