@@ -29,11 +29,11 @@ URL is the **endpoint or the destination** to which Ultimate Multisite will send
 
 Zapier is the most common solution that user uses to make integration with 3rd party application easier. Without a platform like Zapier, you will need to manually create a custom function that will catch the data and process it. See this article on **how to use Ultimate Multisite webhook with Zapier.**
 
-In this article, we will be looking at the basic concept of how a webhook works and the events available in Ultimate Multisite. We will be using a 3rd party site called [requestbin.com](https://requestbin.com/). This site will allow us to create an endpoint and catch the payload without doing any coding. _**Disclaimer: all it will do is show us that the data has been received.**_ There will be no processing or any kind of action done to the payload.
+In this article, we will be looking at the basic concept of how a webhook works and the events available in Ultimate Multisite. We will be using a 3rd party site called [AnyHook](https://anyhook.net/webhook-tester). This site will allow us to create an endpoint and catch the payload without doing any coding. _**Disclaimer: all it will do is show us that the data has been received.**_ There will be no processing or any kind of action done to the payload.
 
-Go to [requestbin.com](https://requestbin.com/) and click Create Request Bin.
+Go to [anyhook.net/webhook-tester](https://anyhook.net/webhook-tester) and click **Get a webhook URL**.
 
-After clicking that button, it will ask you to log in if you already have an account or sign up. If you already have an account it will lead you right to their dashboard. On their dashboard, you will immediately see the endpoint or URL you can use in creating your Ultimate Multisite webhook.
+You do not need an account. Keep this browser tab open, because only this tab shows what arrives. On the page, you will immediately see the endpoint or URL you can use in creating your Ultimate Multisite webhook.
 
 Go ahead and copy the URL and go back to Ultimate Multisite. Place the endpoint on the URL field and select an event from the dropdown. In this example, we will be selecting **Payment Received**.
 
@@ -49,6 +49,6 @@ This shows a confirmation window saying that the test was successful.
 
 ![Webhook test event result after sending a test payload](/img/admin/webhook-test-result.png)
 
-Now if we go back to the _Requestbin_ site we will see that the payload has been received containing some test data.
+Now if we go back to the _AnyHook_ tab we will see that the payload has been received containing some test data.
 
 This is the basic principle of how webhook and endpoints work. If you are to create a custom endpoint, you will need to create a custom function to process the data your receive from Ultimate Multisite.
