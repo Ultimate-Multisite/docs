@@ -40,3 +40,26 @@ If you've customized an email template and want to revert to the default content
 2. **Reset via the tool** — Use the **Reset & Import** tool, toggle the **Reset** option, and select the emails you want to reset
 
 The Reset option is preferred as it preserves send metrics and other metadata while restoring the default content.
+
+## Configuring OCI Email Delivery
+
+Ultimate Multisite can use Oracle Cloud Infrastructure (OCI) Email Delivery to create email domains, request DKIM, and provide the DNS records needed for transactional email. Create an OCI IAM user that can manage Email Delivery domains and DKIM in the target compartment, then configure the Oracle OCI Email Delivery integration with these required values:
+
+```php
+define('WU_OCI_TENANCY_OCID', 'your-tenancy-ocid');
+define('WU_OCI_USER_OCID', 'your-user-ocid');
+define('WU_OCI_KEY_FINGERPRINT', 'your-api-key-fingerprint');
+define('WU_OCI_PRIVATE_KEY', 'your-pem-private-key');
+define('WU_OCI_COMPARTMENT_OCID', 'your-compartment-ocid');
+```
+
+These are placeholders only. Store the actual credentials securely and never commit them to a repository. The API private key is the PEM key associated with the OCI user's API signing key, not an SMTP password.
+
+The following constants are optional:
+
+- `WU_OCI_REGION` — the Email Delivery region; defaults to `eu-zurich-1`. Use the same region as your SMTP configuration.
+- `WU_OCI_EMAIL_SPF_INCLUDE` — an SPF include override; defaults to `rp.oracleemaildelivery.com`.
+- `WU_OCI_EMAIL_DOMAIN_ENDPOINT` — an advanced override for the generated Email Delivery API endpoint.
+- `WU_OCI_EMAIL_APPROVED_SENDER_LOCAL_PART` — the approved sender name before `@`; defaults to `support`.
+
+After saving the integration, test the connection and verify a transactional email domain. Publish the SPF, DKIM, and DMARC records returned by OCI. If the domain already has an SPF TXT record, merge OCI's `include:` value into that record rather than creating a second SPF record. SMTP credentials are configured separately in OCI IAM and in your server's mail transport.
