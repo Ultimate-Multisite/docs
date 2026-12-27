@@ -244,7 +244,6 @@ Treat `ready: false` as a pre-launch blocker. Check the verification details, fi
 
 ## Translation Status Endpoints
 
-<<<<<<< HEAD
 Gratis AI Translations Server 1.3.0 adds status endpoints for client sites that request server-built language packages backed by GlotPress and the Superdav AI Service.
 
 Use the status endpoints before attempting a package download. A client should expect the server to import human translations first, queue AI gap-filling for untranslated strings, wait for manual approval, and then mark the package ready when generation finishes.
@@ -341,6 +340,31 @@ POST /ultimate-multisite-support-tickets/v1/chat/sessions/{session_id}/satisfact
 Use the public availability endpoint before showing an online launcher state. Create a session with the customer, site, and page context, then post messages against that session. If realtime sidecar transport is unavailable or business-hours rules mark support as offline, integrations should create or preserve the related ticket fallback so follow-up is not lost.
 
 Agent-console integrations should filter sessions by assignment, status, customer, site, and date range where supported. Treat attachment responses as metadata references and render thumbnails defensively instead of trusting arbitrary uploaded content.
+
+## Site Availability Diagnostics (MCP)
+
+Version 2.14.2 adds the read-only ability `multisite-ultimate/site-availability-diagnose`. It is exposed through the MCP adapter, not as a `/wu/v2/` REST route, so **Enable MCP Adapter** must be turned on in the Ultimate Multisite settings. Callers must be authenticated.
+
+### Inputs
+
+| Input | Description |
+| --- | --- |
+| `site_id` | ID of the site to diagnose. |
+| `domain` | Domain to diagnose. Use it instead of, or alongside, `site_id`. |
+| `frontend_smoke` | Optional object holding results the caller has already collected. It is not a switch, and the tool does not make the request itself. Supported keys: `dns`, `transport`, `effective_url`, `redirect_chain`, `http_status`, `title`, `body`. |
+
+### Returned fields
+
+| Field | Description |
+| --- | --- |
+| `site` | Details of the resolved site. |
+| `targeting` | How the site or domain was matched. |
+| `domain_mapping` | Domain mapping state for the site. |
+| `limitations` | Limits that apply to the site, such as visit limits. |
+| `public_availability` | Whether the site is publicly available. |
+| `frontend_available` | Whether the supplied frontend smoke data indicates a working frontend. |
+| `lock_reason` | Why the site is locked, if it is. |
+| `message` | Human-readable summary. |
 
 ## Error Responses
 
