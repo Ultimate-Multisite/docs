@@ -71,7 +71,7 @@ This step lets you install predefined templates, products, and other starter con
 
 ### Recommended Plugins
 
-Optionally install recommended companion plugins. Click **Install** to add them or skip to continue.
+Optionally install recommended companion plugins. Click **Install** and each selected plugin is installed and activated in one step. You can also skip to continue.
 
 ![Recommended plugins step](/img/installation/wizard-recommended-plugins.png)
 
