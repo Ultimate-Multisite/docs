@@ -86,6 +86,7 @@ const sidebars = {
          'user-guide/host-integrations/cloudflare',
          'user-guide/host-integrations/cloudways',
          'user-guide/host-integrations/cpanel',
+         'user-guide/host-integrations/directadmin',
          'user-guide/host-integrations/enhance',
          'user-guide/host-integrations/gridpane',
          'user-guide/host-integrations/hestia',
