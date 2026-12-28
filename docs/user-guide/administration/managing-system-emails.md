@@ -65,6 +65,20 @@ If you've customized an email template and want to revert to the default content
 
 The Reset option is preferred as it preserves send metrics and other metadata while restoring the default content.
 
+## Mailer Errors Log
+
+When an email cannot be sent, Ultimate Multisite writes an entry to the **mailer-errors** log (**Ultimate Multisite > Settings > Other > Logs**). Since 2.22.0, each entry also records the recipient, sender, subject and transport of the email that failed, which helps you find the affected customer and the mail plugin involved.
+
+These details include personal data. Developers can remove or change them with the `wu_mailer_failure_log_context` filter:
+
+```php
+add_filter('wu_mailer_failure_log_context', function ($context) {
+	unset($context['recipient']);
+
+	return $context;
+});
+```
+
 ## Configuring OCI Email Delivery
 
 Ultimate Multisite can use Oracle Cloud Infrastructure (OCI) Email Delivery to create email domains, request DKIM, and provide the DNS records needed for transactional email. Create an OCI IAM user that can manage Email Delivery domains and DKIM in the target compartment.
