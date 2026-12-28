@@ -13,9 +13,13 @@ This lesson covers the available support channels for license holders and what k
 
 You can access different articles and tutorials from our help site which you can find in the link below.
 
-[)
+[Ultimate Multisite documentation](https://ultimatemultisite.com/docs/)
 
 We encourage our users to familiarize themselves with Ultimate Multisite's basic features and functions. There are "Getting Started" articles available on our help site and answers to common questions can be found there as well, like how to install add-ons, how to integrate payment gateways, etc.
+
+## Site Availability Diagnostics
+
+Since version 2.14.2, authenticated site availability diagnostics can help identify why a site is not loading. They can report domain mapping problems, membership locks, demo or inactive sites, and visit-limit locks. Include the reported lock reason when you contact support.
 
 ## Contact Support
 
