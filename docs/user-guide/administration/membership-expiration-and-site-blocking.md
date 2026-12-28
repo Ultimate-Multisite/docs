@@ -54,7 +54,7 @@ This process runs on the same hourly schedule as the regular expiration check, b
 
 ## Block Frontend Access
 
-By default, when a membership expires or goes on hold, **only the wp-admin dashboard is restricted**. The site's public frontend remains accessible to visitors. To also block public access, you must enable the **Block Frontend Access** setting.
+By default, when a membership expires or goes on hold, **neither the dashboard nor the public frontend is blocked**. Dashboard blocking is controlled by the **Block Backend Access** setting (added in 2.21.0, off by default), described in the next section. To block public access, enable the **Block Frontend Access** setting.
 
 ### Configuring the Setting
 
@@ -104,13 +104,51 @@ Even if a trial period has ended, a membership with `trialing` status will **not
 Cancelled memberships are always blocked once the expiration date has passed, regardless of whether Block Frontend Access is enabled. The Frontend Block Grace Period does **not** apply to cancelled memberships.
 :::
 
+### The Blocked Site Block and Shortcode
+
+The **Site Blocked** and **Dashboard Blocked** pages can be built with the **Blocked Site** block or the `[wu_blocked_site]` shortcode. It shows a message explaining that the site is unavailable, plus:
+
+- a **renew link** for the site owner, and
+- a **login link** for visitors.
+
+## Block Backend Access
+
+**Block Backend Access** (added in 2.21.0) pauses the dashboard of a site whose membership is no longer active. It is **off by default**. When on, it restricts wp-admin, admin-ajax and REST requests. Configure it under **Ultimate Multisite > Settings > Memberships**:
+
+| Setting | Description |
+|---|---|
+| **Block Backend Access** | Master toggle for pausing the dashboard. |
+| **Backend Block Grace Period** | Days to wait after the membership goes inactive before blocking. |
+| **Destination** | Where site owners are sent: the **Account page**, or a **page on the main site**. |
+| **Page** | The main-site page used when Destination is a page. |
+| **Message** | The message shown to the site owner. Supports placeholders. |
+
+Message placeholders: `{site_title}`, `{site_url}`, `{plan_name}`, `{expiration_date}`, `{renew_url}`, `{account_url}`.
+
+Site owners see the message with a **Renew** button that preselects their previous plan. Other users of the site are pointed to the site owner.
+
+## Block Sites on Downgrade
+
+When a customer moves to a plan that allows fewer sites, **Block Sites on Downgrade** (Settings > Memberships) decides what happens to the sites above the quota. Since 2.22.0 the setting works; before, it had no effect. Choose one of:
+
+- **Keep sites as is** (default): nothing is blocked.
+- **Block frontend**: visitors cannot see the extra sites.
+- **Block backend**: the dashboards of the extra sites are paused.
+- **Block frontend and backend**: both.
+
+The primary site always stays first, then the oldest sites fill the remaining quota. The rest are blocked. Sites unblock automatically when the quota allows them again, for example after an upgrade. Since 2.22.1 blocking is applied right after a plan change.
+
+:::warning After updating to 2.22.0 or later
+Networks that already saved a blocking mode start enforcing it after the update, so sites above a customer's plan quota will be blocked. Choose **Keep sites as is** to prevent this.
+:::
+
 ## Troubleshooting: Sites Remaining Accessible After Expiration
 
 If sites remain publicly accessible after a membership expires, work through these checks in order:
 
 ### 1. Verify the Block Frontend Access Setting Is Enabled
 
-Go to **Ultimate Multisite > Settings > Memberships** and confirm the **Block Frontend Access** toggle is on. This setting is **off by default**, meaning only wp-admin is restricted when a membership becomes inactive.
+Go to **Ultimate Multisite > Settings > Memberships** and confirm the **Block Frontend Access** toggle is on. This setting is **off by default**, meaning the public frontend stays available when a membership becomes inactive. (**Block Backend Access**, which restricts wp-admin, is also off by default.)
 
 ### 2. Check the Frontend Block Grace Period
 

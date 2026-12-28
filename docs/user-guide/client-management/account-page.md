@@ -52,6 +52,8 @@ Now, if your customers choose to purchase packages or services for this current 
 
 Note that coupon codes cannot be added on this membership change page. If the customer used a coupon code on the first membership purchase, the code will also apply to this new membership.
 
+**Renew and Resubscribe (2.22.0+):** For an **Expired** membership the overview shows a **Renew** action, and for a **Cancelled** membership a **Resubscribe** action. Renew preselects the customer's previous plan at checkout.
+
 ### Updating the Billing Address:
 
 On the account page, your customers can also update their billing address. They just need to click on **Update** next to _Billing Address_.

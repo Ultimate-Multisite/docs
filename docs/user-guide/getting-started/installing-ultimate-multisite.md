@@ -61,6 +61,10 @@ The installer will create the necessary database tables and install the `sunrise
 
 ![Installation step showing database tables and sunrise.php](/img/installation/wizard-installation.png)
 
+### Recommended Plugins
+
+The wizard offers to install recommended plugins. If one cannot be installed, the wizard (2.22.0+) names it in a notice and shows a **Continue anyway** button, so you can finish setup without it and install the plugin manually later.
+
 ### Your Company
 
 Fill in your company information and set your default currency. This information will be used throughout your WaaS platform. Click **Continue** when done.

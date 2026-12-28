@@ -7,9 +7,15 @@ sidebar_position: 2
 
 _**IMPORTANT NOTE: This article refers to Ultimate Multisite version 2.x.**_
 
-Canceling a membership on your customers side is pretty easy.
+## Cancel Membership and Resubscribe
 
-If your user wants to cancel their membership, they should first access their ****Account**** page.
+Customers cancel a membership from the membership block on their **Account** page with **Cancel Membership**. Since 2.22.0 the button stays available for as long as the payment gateway subscription can still charge the customer, so they can always stop future payments. After cancelling, a **Resubscribe** action appears so they can start the membership again.
+
+Cancelling a membership is separate from deleting the account, described next.
+
+## Delete Account
+
+If your user wants to remove their account and site, they should first access their ****Account**** page.
 
 There, they should click head to the **Danger Zone** , and click to **Delete Account**.
 

@@ -111,6 +111,16 @@ Since subsite users spent time building and designing their own site, they may w
 
 Checking this option will copy the media uploaded on the template site to the newly created site. This can be overridden on each of the plans.
 
+##### Templates with offloaded media (2.22.0+)
+
+If the template's media is stored outside the site's uploads folder (for example on S3 through an offload plugin), developers and hosts can register an adapter that copies it into the new site's own storage:
+
+| Filter | Purpose |
+|---|---|
+| `wu_duplicate_media_adapters` | Register adapters that know how to copy a storage provider's media. |
+| `wu_duplicate_media_copy_objects` | Change or skip the objects copied for a given site. |
+| `wu_duplicate_media_async` | Return `true` to copy in the background, which suits large media libraries. |
+
 #### **Prevent Search Engines from indexing Site Templates**
 
 Site templates as discussed in this article are boilerplate but still part of your network which means that it is still available for search engines to find. This option will allow you to hide the site templates so that search engines can index them.
