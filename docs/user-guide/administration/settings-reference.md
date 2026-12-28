@@ -17,7 +17,7 @@ The **Other Options** area appears under **Ultimate Multisite > Settings > Login
 
 ## Single sign-on default
 
-Single sign-on (SSO) is **off by default on new networks** until an administrator enables it under **Ultimate Multisite > Settings > Login & Registration**. A network upgraded from an earlier release that never saved the SSO setting keeps SSO **on**, so existing behaviour does not change. Save the setting explicitly if you want to be sure which state your network uses.
+Single sign-on (SSO) is **off by default** until an administrator enables it under **Ultimate Multisite > Settings > Login & Registration**. If the setting has never been saved, it falls back to off on both new and upgraded networks. A developer can override this behaviour with the SSO filter, so save the setting explicitly and check site-specific customizations if the observed state differs.
 
 SSO magic links also work for sites that use a direct custom domain.
 
@@ -28,7 +28,7 @@ The **Enable MCP Adapter** setting is off by default. To use it you need:
 - WordPress 6.9 or newer.
 - The canonical MCP Adapter plugin, version 0.6.1 or newer, **network activated**.
 
-If any of these is missing, the settings page shows **MCP Adapter Unavailable** instead of the toggle. Install, update, or network-activate the plugin, then reload the page.
+If any of these is missing, the settings page shows **MCP Adapter Unavailable** instead of the toggle. Update WordPress to version 6.9 or newer, and install, update, or network-activate the plugin as needed; plugin changes alone cannot make MCP available on an older WordPress version. Then reload the page.
 
 ## Error reporting and telemetry
 

@@ -36,7 +36,7 @@ The current PayPal gateway (Client ID and Secret) registers a webhook with PayPa
 
 If webhook registration fails validation, do one of the following:
 
-1. Change the **Network Site URL** to a public HTTPS address.
+1. Change the **Network Site URL** to a public HTTPS address. If `WU_GATEWAY_LISTENER_URL` is already defined, remove that override or change it to a public HTTPS address first; the constant takes precedence over the Network Site URL.
 2. Define `WU_GATEWAY_LISTENER_URL` in `wp-config.php` with the public HTTPS address PayPal should call:
 
 ```php
