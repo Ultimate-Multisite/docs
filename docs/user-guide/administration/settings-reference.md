@@ -15,6 +15,21 @@ The **Other Options** area appears under **Ultimate Multisite > Settings > Login
 |---|---|
 | **Enable Jumper** | Shows the Jumper quick navigation tool in the admin area. Use it to jump directly to Ultimate Multisite screens, network objects, and supported admin destinations. Disable it if you do not want this shortcut visible. |
 
+## Single sign-on default
+
+Single sign-on (SSO) is **off by default on new networks** until an administrator enables it under **Ultimate Multisite > Settings > Login & Registration**. A network upgraded from an earlier release that never saved the SSO setting keeps SSO **on**, so existing behaviour does not change. Save the setting explicitly if you want to be sure which state your network uses.
+
+SSO magic links also work for sites that use a direct custom domain.
+
+## MCP Adapter
+
+The **Enable MCP Adapter** setting is off by default. To use it you need:
+
+- WordPress 6.9 or newer.
+- The canonical MCP Adapter plugin, version 0.6.1 or newer, **network activated**.
+
+If any of these is missing, the settings page shows **MCP Adapter Unavailable** instead of the toggle. Install, update, or network-activate the plugin, then reload the page.
+
 ## Error reporting and telemetry
 
 The previous error-reporting opt-in setting has been removed from the settings page. Anonymous telemetry is disabled and there is no UI toggle to enable it.

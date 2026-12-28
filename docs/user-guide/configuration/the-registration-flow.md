@@ -25,6 +25,10 @@ Here's an example of the checkout form as it appears on the frontend:
 
 All they have to do is filling all the mandatory fields - email, username, password, etc... - and pay for the plan or confirm their email address if they are registering for a free plan or a paid plan with trial period without payment information.
 
+### Checkout with an existing account
+
+If the email address already belongs to a WordPress account, the customer must log in before checkout can use that account. Submitting an existing account's email while logged out is rejected. With passwordless login enabled, checkout shows an inline login prompt (see below); otherwise the customer should sign in first and then return to checkout.
+
 ### Passwordless Login and Checkout (v2.14.0+)
 
 <a id="passwordless-checkout-v2190"></a>

@@ -30,6 +30,21 @@ The wizard supports two setup paths:
 
 If you do not see the OAuth option in the wizard, complete the manual credential entry flow below. The gateway works with the same PayPal Business API credentials as previous Ultimate Multisite 2.x releases.
 
+## Webhook requirements (PayPal gateway with Client ID and Secret)
+
+The current PayPal gateway (Client ID and Secret) registers a webhook with PayPal during setup. PayPal only accepts a **public HTTPS address** for webhooks, so setup is rejected on local, plain HTTP, or otherwise non-public URLs. This does not apply to PayPal (Legacy).
+
+If webhook registration fails validation, do one of the following:
+
+1. Change the **Network Site URL** to a public HTTPS address.
+2. Define `WU_GATEWAY_LISTENER_URL` in `wp-config.php` with the public HTTPS address PayPal should call:
+
+```php
+define( 'WU_GATEWAY_LISTENER_URL', 'https://example.com' );
+```
+
+Then save the PayPal settings again.
+
 ## Getting the PayPal API credentials
 
 Once PayPal is enabled as a payment gateway, you will need to populate the fields for PayPal API **Username** , PayPal API **Password** and PayPal API **Signature**.
