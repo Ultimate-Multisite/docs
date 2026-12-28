@@ -82,6 +82,7 @@ const sidebars = {
        type: 'category',
        label: 'Host Integrations',
        items: [
+         'user-guide/host-integrations/bigscoots',
          'user-guide/host-integrations/closte',
          'user-guide/host-integrations/cloudflare',
          'user-guide/host-integrations/cloudways',
