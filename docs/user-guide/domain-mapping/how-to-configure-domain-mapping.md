@@ -47,9 +47,34 @@ But before you start mapping the custom domain to one of the subsites in your ne
 
 ### Making sure the domain DNS settings are properly configured
 
-For a mapping to work, you need to make sure the domain you are planning to map is pointing to your Network's IP address. Note that you need the Network IP address - the IP address of the domain where Ultimate Multisite is installed - not the IP address of the custom domain you want to map. To search for the IP address of a specific domain, we suggest going to [Site24x7](https://www.site24x7.com/find-ip-address-of-web-site.html), for example.
+For a mapping to work, the domain you are planning to map must point to your network. Note that you need the network's DNS target or IP address - where Ultimate Multisite is installed - not the IP address of the custom domain you want to map. To search for the IP address of a specific domain, we suggest going to [Site24x7](https://www.site24x7.com/find-ip-address-of-web-site.html), for example.
 
-To correctly map the domain, you need to add an **A RECORD** on your **DNS** configuration pointing to that **IP address**. DNS management varies greatly between different domain registrars, but there's plenty of tutorials online covering that if you search for " _Creating A Record on XXXX_ " where XXXX is your domain registrar (ex.: " _Creating A Record on_ _GoDaddy_ ").
+#### Recommended DNS Target
+
+Under **Ultimate Multisite > Settings > Domain Mapping**, the **Recommended DNS Target** setting is the hostname customers should point their custom domains to. It is shown when domain mapping and custom domains are enabled. Leave it empty to use the network domain, which is the default.
+
+#### Domain mapping instructions
+
+The **Domain Mapping instructions** field is the text customers see when they add a domain. It accepts HTML and these placeholders:
+
+- `%NETWORK_DOMAIN%`: your network domain.
+- `%NETWORK_IP%`: your network's public IP address.
+- `%DNS_TARGET%`: the Recommended DNS Target (or the network domain when empty).
+
+The default instructions tell customers to:
+
+1. **Root domain** (for example `example.com`): create a **CNAME** record pointing to `%DNS_TARGET%`. If the registrar does not allow a CNAME on the root domain, create an **A** record pointing to `%NETWORK_IP%` instead.
+2. **Subdomain** (for example `shop.example.com`): create a **CNAME** record for that exact hostname pointing to `%DNS_TARGET%`.
+3. **Optional `www` alias**: create a **CNAME** record for `www` pointing to `%DNS_TARGET%`.
+4. Remove any conflicting **A**, **AAAA** or **CNAME** records for the same hostname.
+5. **Cloudflare**: keep the record on **DNS only** (grey cloud) until the domain is verified. If you then turn on proxying, set SSL/TLS to **Full (strict)**.
+6. Allow time for DNS and SSL propagation.
+
+:::tip Load balancers
+If your DNS target sits behind a load balancer, use the `wu_get_network_public_ip` filter to return the load balancer's public ingress IP, so the A-record fallback shows the right address.
+:::
+
+DNS management varies greatly between different domain registrars, but there's plenty of tutorials online covering that if you search for " _Creating a CNAME record on XXXX_ " where XXXX is your domain registrar (ex.: " _Creating a CNAME record on_ _GoDaddy_ ").
 
 :::note Using Cloudflare Custom Hostnames
 If your network uses Cloudflare Custom Hostnames, set the **Custom Hostnames Zone ID** and Ultimate Multisite registers each mapped domain for you. The `www` version is registered only when **Ultimate Multisite > Settings > Domain Mapping > Create www Subdomain Automatically?** allows it. See the [Cloudflare integration](../host-integrations/cloudflare.md#cloudflare-custom-hostnames).
