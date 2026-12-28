@@ -215,9 +215,9 @@ gateway and network settings before launch.
 | Symptom | Check |
 | --- | --- |
 | You can only find Shortcode, not Membership/My Sites | Confirm Ultimate Multisite is active and you are editing a main-site page; check editor restrictions and browser errors. |
-| Preview is plain unstyled text | Use the release with iframe preview styling; the widget framework must load in the editor canvas, not just its parent admin window. |
+| Preview is plain unstyled text | Use v2.20.0 or later for iframe preview styling; the widget framework must load in the editor canvas, not just its parent admin window. |
 | A setting changes, then disappears after saving | Check block attribute types and release compatibility. Number controls must save integers, toggles booleans, and page selections strings. |
-| A Group/Columns Checkout uses the wrong form | Use the release that extracts nested block settings during early setup; verify its selected form after reload. |
+| A Group/Columns Checkout uses the wrong form | Use v2.20.0 or later, which extracts nested block settings during early setup; verify its selected form after reload. |
 | Preview has different data from the published page | Expected: editor previews use sample data. Inspect the customer view in a separate signed-in browser. |
 | My Sites disappears after Manage | The selected Site view replaces the chooser. Use the Your Sites breadcrumb to return. |
 | Change uses the other example's checkout | There is one network-wide Default Membership Update Page. Select the desired published checkout page there. |
