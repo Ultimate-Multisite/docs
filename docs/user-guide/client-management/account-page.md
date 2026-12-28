@@ -126,6 +126,8 @@ After clicking on **Add Domain** , the domain will be added to your customer's a
 
 ### Signing In Without a Password:
 
+<a id="signing-in-with-a-passkey"></a>
+
 Passwordless login is available in Ultimate Multisite 2.14.0 and newer. It is off by default. Turn on **Use Passwordless Login** under **Ultimate Multisite > Settings > Login & Registration** to let customers sign in with either a passkey or a one-time code sent to their email address.
 
 The login form initially asks for the customer's email address. Customers with a saved passkey can choose **Sign in with a passkey** and use their browser's fingerprint, face, or device-PIN prompt. Since v2.19.0, they can also choose a saved passkey without entering a username or email address first.

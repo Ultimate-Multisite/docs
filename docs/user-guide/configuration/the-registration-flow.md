@@ -27,6 +27,8 @@ All they have to do is filling all the mandatory fields - email, username, passw
 
 ### Passwordless Login and Checkout (v2.14.0+)
 
+<a id="passwordless-checkout-v2190"></a>
+
 Ultimate Multisite 2.14.0 introduced passwordless login with passkeys and one-time email codes. When **Use Passwordless Login** is enabled under **Ultimate Multisite > Settings > Login & Registration**, checkout can onboard a new customer without asking for a password. This setting is off by default; with it off, checkout keeps the regular username and password fields.
 
 There is no separate passwordless field to add in the checkout form editor. The setting controls the built-in account fields across checkout steps; product, site, payment, and custom required fields still behave as configured in the form.

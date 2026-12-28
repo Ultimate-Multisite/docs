@@ -43,7 +43,9 @@ The Reset option is preferred as it preserves send metrics and other metadata wh
 
 ## Configuring OCI Email Delivery
 
-Ultimate Multisite can use Oracle Cloud Infrastructure (OCI) Email Delivery to create email domains, request DKIM, and provide the DNS records needed for transactional email. Create an OCI IAM user that can manage Email Delivery domains and DKIM in the target compartment, then configure the Oracle OCI Email Delivery integration with these required values:
+Ultimate Multisite can use Oracle Cloud Infrastructure (OCI) Email Delivery to create email domains, request DKIM, and provide the DNS records needed for transactional email. Create an OCI IAM user that can manage Email Delivery domains and DKIM in the target compartment.
+
+In the Network Admin, go to **Ultimate Multisite > Settings > Integrations**, find **Oracle OCI Email Delivery Integration**, and click **Configuration**. Click **Activate**, then **Continue** to reach the configuration form. Enter the required values there, or define the following constants in the network's `wp-config.php` file immediately above the `/* That's all, stop editing! Happy publishing. */` line:
 
 ```php
 define('WU_OCI_TENANCY_OCID', 'your-tenancy-ocid');
@@ -62,4 +64,6 @@ The following constants are optional:
 - `WU_OCI_EMAIL_DOMAIN_ENDPOINT` — an advanced override for the generated Email Delivery API endpoint.
 - `WU_OCI_EMAIL_APPROVED_SENDER_LOCAL_PART` — the approved sender name before `@`; defaults to `support`.
 
-After saving the integration, test the connection and verify a transactional email domain. Publish the SPF, DKIM, and DMARC records returned by OCI. If the domain already has an SPF TXT record, merge OCI's `include:` value into that record rather than creating a second SPF record. SMTP credentials are configured separately in OCI IAM and in your server's mail transport.
+After entering the values in the configuration form, click **Test Configuration →**. The wizard saves the credentials and opens **Testing the Integration**, where it sends a test API call. Once the test succeeds, verify a transactional email domain and publish the SPF, DKIM, and DMARC records returned by OCI.
+
+If the domain already has an SPF TXT record, merge OCI's `include:` value into that record rather than creating a second SPF record. Before adding the DMARC record, check `_dmarc` for an existing TXT or CNAME record. Retain the existing DMARC policy and add OCI's supplied DMARC record only when no DMARC record exists; publishing multiple DMARC policies makes DMARC validation fail. SMTP credentials are configured separately in OCI IAM and in your server's mail transport.
