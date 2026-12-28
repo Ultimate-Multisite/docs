@@ -47,9 +47,38 @@ But before you start mapping the custom domain to one of the subsites in your ne
 
 ### Making sure the domain DNS settings are properly configured
 
-For a mapping to work, you need to make sure the domain you are planning to map is pointing to your Network's IP address. Note that you need the Network IP address - the IP address of the domain where Ultimate Multisite is installed - not the IP address of the custom domain you want to map. To search for the IP address of a specific domain, we suggest going to [Site24x7](https://www.site24x7.com/find-ip-address-of-web-site.html), for example.
+For a mapping to work, the domain you are planning to map must point to your network. Note that you need the network's DNS target or IP address - where Ultimate Multisite is installed - not the IP address of the custom domain you want to map. To search for the IP address of a specific domain, we suggest going to [Site24x7](https://www.site24x7.com/find-ip-address-of-web-site.html), for example.
 
-To correctly map the domain, you need to add an **A RECORD** on your **DNS** configuration pointing to that **IP address**. DNS management varies greatly between different domain registrars, but there's plenty of tutorials online covering that if you search for " _Creating A Record on XXXX_ " where XXXX is your domain registrar (ex.: " _Creating A Record on_ _GoDaddy_ ").
+#### Recommended DNS Target
+
+Under **Ultimate Multisite > Settings > Domain Mapping**, the **Recommended DNS Target** setting is the hostname customers should point their custom domains to. It is shown when domain mapping and custom domains are enabled. Leave it empty to use the network domain, which is the default.
+
+#### Domain mapping instructions
+
+The **Domain Mapping instructions** field is the text customers see when they add a domain. It accepts HTML and these placeholders:
+
+- `%NETWORK_DOMAIN%`: your network domain.
+- `%NETWORK_IP%`: your network's public IP address.
+- `%DNS_TARGET%`: the Recommended DNS Target (or the network domain when empty).
+
+The default instructions tell customers to:
+
+1. **Root domain** (for example `example.com`): create a **CNAME** record pointing to `%DNS_TARGET%`. If the registrar does not allow a CNAME on the root domain, create an **A** record pointing to `%NETWORK_IP%` instead.
+2. **Subdomain** (for example `shop.example.com`): create a **CNAME** record for that exact hostname pointing to `%DNS_TARGET%`.
+3. **Optional `www` alias**: create a **CNAME** record for `www` pointing to `%DNS_TARGET%`.
+4. Remove any conflicting **A**, **AAAA** or **CNAME** records for the same hostname.
+5. **Cloudflare**: keep the record on **DNS only** (grey cloud) until the domain is verified. If you then turn on proxying, set SSL/TLS to **Full (strict)**.
+6. Allow time for DNS and SSL propagation.
+
+:::tip Load balancers
+If your DNS target sits behind a load balancer, use the `wu_get_network_public_ip` filter to return the load balancer's public ingress IP, so the A-record fallback shows the right address.
+:::
+
+DNS management varies greatly between different domain registrars, but there's plenty of tutorials online covering that if you search for " _Creating a CNAME record on XXXX_ " where XXXX is your domain registrar (ex.: " _Creating a CNAME record on_ _GoDaddy_ ").
+
+:::note Using Cloudflare Custom Hostnames
+If your network uses Cloudflare Custom Hostnames, set the **Custom Hostnames Zone ID** and Ultimate Multisite registers each mapped domain for you. The `www` version is registered only when **Ultimate Multisite > Settings > Domain Mapping > Create www Subdomain Automatically?** allows it. See the [Cloudflare integration](../host-integrations/cloudflare.md#cloudflare-custom-hostnames).
+:::
 
 If you find yourself having trouble getting this to work, **contact your domain registrar support** and they will be able to help you with this part.
 
@@ -121,11 +150,21 @@ The user can then click **Next Step** and proceed to add the custom domain name.
 
 Click to **Add Domain** will start the process of verifying and fetching the DNS information of the custom domain.
 
+### Primary domain redirects
+
+When a site has a primary mapped domain, visitors who reach the site on another of its addresses are redirected to the primary domain. Since v2.18.0 this is a permanent **HTTP 301** redirect by default, so search engines transfer the ranking of the old URL to the primary domain. Developers can change the status with the `wu_primary_domain_redirect_status` filter (301, 302, 303, 307 or 308 are accepted; any other value falls back to 301).
+
+### DNS diagnostics and nameservers
+
+The DNS check shown for a domain only reads public DNS records. It never changes DNS settings. It also displays the domain's nameservers, which helps you see where its DNS is managed before asking a customer to change records.
+
+Add-ons that keep mappings outside the main mapping table can supply them through the generated [`wu_domain_mapping_fallback`](/developer/hooks) filter.
+
 ### About Domain Syncing
 
 Domain Syncing is a process where Ultimate Multisite adds the custom domain name to your hosting account as an add-on domain **for the domain mapping to work**.
 
-Domain syncing automatically happens if your hosting provider has integration with the Ultimate Multisite domain mapping feature. Currently, these hosting providers are _Runcloud, Closte, WP Engine, Gridpane, WPMU Dev, Cloudways,_ and _Cpanel._
+Domain syncing automatically happens if your hosting provider has integration with the Ultimate Multisite domain mapping feature. Currently, these hosting providers are _Runcloud, Closte, WP Engine, Gridpane, WPMU Dev, Cloudways, Cpanel, BigScoots_ (see the [BigScoots integration guide](../host-integrations/bigscoots.md)), and _DirectAdmin_ (see the [DirectAdmin integration guide](../host-integrations/directadmin.md)).
 
 When a host-provider integration is active, Ultimate Multisite can also enqueue the provider-side DNS or subdomain creation task for newly created sites. If no integration is listening for that task, the background job is skipped to avoid no-op queue entries. DNS and SSL checks for mapped domains continue to run through the normal domain-stage process.
 

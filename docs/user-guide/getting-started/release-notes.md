@@ -5,6 +5,32 @@ sidebar_position: 9
 
 # Release Notes
 
+## Version 2.22.1
+
+- Improved: Block Sites on Downgrade is applied right after a plan change.
+
+## Version 2.22.0 — Released on 2026-12-23
+
+- New: Choose where site owners go when their dashboard is paused (the Account page or a page on the main site) and customize the message with placeholders.
+- New: Blocked Site block and `[wu_blocked_site]` shortcode for the Site Blocked and Dashboard Blocked pages, with a renew link for the site owner and a login link for visitors.
+- New: Developers and hosts can register an adapter (`wu_duplicate_media_adapters` filter) that copies a template's offloaded media into the new site's own storage, with optional background copying for large media libraries.
+- New: The mailer-errors log records the recipient, sender, subject and transport of emails that could not be sent. The `wu_mailer_failure_log_context` filter can remove personal data.
+- New: `wu_checkout_step_validated` and `wu_checkout_step_validation_failed` actions fire when a non-final checkout step is submitted.
+- Improved: Paused dashboards (Block Backend Access) explain why, with a Renew button that preselects the previous plan.
+- Improved: Expired and cancelled memberships show Renew and Resubscribe actions on the Account page; Cancel Membership stays while a gateway subscription can still charge.
+- Improved: The setup wizard names recommended plugins that could not be installed and lets you continue without them.
+- Improved: System Info shows the correct name and value for debug constants; more admin and checkout text can be translated.
+- Fix: The Block Sites on Downgrade setting now works. If you already chose a blocking mode, sites above a customer's plan quota will be blocked after this update; choose "Keep sites as is" to prevent that.
+- Fix: PayPal first-payment, duplicate-confirmation, retry and webhook-reuse issues.
+- Fix: Buying an add-on through Stripe or PayPal no longer renews the plan early; Stripe subscription schedule events no longer fail.
+- Fix: Add-on products no longer weaken the plan's limits. An add-on can no longer lift a plan limit to unlimited by leaving the number empty or 0.
+- Fix: A logged-in customer opening another customer's subdomain site is no longer signed in by single sign-on; the `wu_sso_allow_cookie_less_token` filter can restore the old behaviour.
+- Fix: Settings no longer collect extra backslashes when a text field contains HTML or quotes; several checkout, membership and product editor issues.
+
+## Version 2.21.0
+
+- New: Block Backend Access setting pauses the dashboard (wp-admin, admin-ajax and REST) of sites with an inactive membership. It is off by default and has a grace period setting.
+
 ## Version 2.13.0 — Released on 2026-06-05
 
 - New: Added sovereign-tenant support for customer account, checkout, billing, site, invoice, template switching, and domain mapping flows so tenant networks can direct customers back to the main site for managed actions.

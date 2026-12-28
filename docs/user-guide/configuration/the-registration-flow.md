@@ -25,6 +25,27 @@ Here's an example of the checkout form as it appears on the frontend:
 
 All they have to do is filling all the mandatory fields - email, username, password, etc... - and pay for the plan or confirm their email address if they are registering for a free plan or a paid plan with trial period without payment information.
 
+### Checkout with an existing account
+
+If the email address already belongs to a WordPress account, the customer must log in before checkout can use that account. Submitting an existing account's email while logged out is rejected. With passwordless login enabled, checkout shows an inline login prompt (see below); otherwise the customer should sign in first and then return to checkout.
+
+### Passwordless Login and Checkout (v2.14.0+)
+
+<a id="passwordless-checkout-v2190"></a>
+
+Ultimate Multisite 2.14.0 introduced passwordless login with passkeys and one-time email codes. When **Use Passwordless Login** is enabled under **Ultimate Multisite > Settings > Login & Registration**, checkout can onboard a new customer without asking for a password. This setting is off by default; with it off, checkout keeps the regular username and password fields.
+
+There is no separate passwordless field to add in the checkout form editor. The setting controls the built-in account fields across checkout steps; product, site, payment, and custom required fields still behave as configured in the form.
+
+With it on:
+
+- **No password at checkout.** The customer enters their email address and completes the order. They can always sign in later with a one-time code emailed to that address.
+- **Existing accounts.** If the email address already belongs to an account, checkout shows an inline login prompt instead of failing, so the customer can sign in and continue without leaving the form.
+- **Passkey prompt.** On the "Thank you" page, a customer who has no passkey yet sees a **Secure your account with a passkey** prompt with **Create passkey** and **Not now** buttons. Skipping it is fine; they can keep signing in with email codes.
+- **Account emails stay on the signup site.** Links in account emails point to the site where the customer signed up, not to another network domain.
+
+To understand the two passwordless sign-in choices, see the [Client Account Page](../client-management/account-page.md#signing-in-without-a-password).
+
 On the "Thank you" page, they will see a message telling them if they need to confirm their email address or if their website is already activated and they can start using it.
 
 ![Thank You page after registration](/img/frontend/registration-thank-you.png)

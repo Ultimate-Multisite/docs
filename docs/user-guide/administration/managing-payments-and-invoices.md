@@ -19,7 +19,7 @@ Here's a full view of the payment settings page:
 
 In the general settings you can configure:
 
-- **Currency** — The default currency used for transactions
+- **Currency** — The default currency used for transactions. The supported choices include **Iranian Toman (IRT)**.
 - **Currency Position** — Where the currency symbol appears (before/after the amount)
 
 ![Payment gateway settings](/img/admin/settings-payments-options.png)
@@ -66,3 +66,15 @@ Invoice customization options include:
 - **Custom footer text** for terms, notes, or legal information
 
 To customize the invoice template, go to **Ultimate Multisite → Settings → Payment** and look for the invoice-related settings.
+
+### Languages and fonts
+
+Since v2.18.0, invoice PDFs bundle fonts for more writing systems. Ultimate Multisite picks the font from the invoice language, so you do not need to select one.
+
+- **Bundled Noto Sans fonts:** Devanagari (Hindi, Marathi, Nepali), Bengali, Gujarati, Gurmukhi (Punjabi), Tamil, Malayalam, Oriya, Thaana (Dhivehi), Telugu, Kannada, Sinhala, Thai, Lao, Khmer, Hebrew and Ethiopic (Amharic, Tigrinya).
+- **Myanmar and Sindhi** use fonts that come with the PDF library.
+- **Latin, Cyrillic, Greek, Armenian, Georgian, Arabic and Vietnamese** use DejaVu Sans Condensed.
+
+Arabic and CJK invoices render more reliably in this version.
+
+If an invoice contains text in a script that no bundled font can render, PDF generation stops with the error "The invoice contains text the bundled PDF fonts cannot render", followed by the affected scripts. Replace those characters, for example in the footer text, company name or product names, and generate the invoice again.

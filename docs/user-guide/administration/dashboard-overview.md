@@ -58,3 +58,7 @@ The dashboard widgets include:
 - **Most Visited Sites** — The most visited sites on your network (requires enabling visit counting at **Ultimate Multisite → Settings → Sites → Enable Visits Limitation and Counting**)
 
 ![Dashboard statistics](/img/admin/um-dashboard-stats.png)
+
+## Error Notices
+
+When Ultimate Multisite logs an error, an admin notice shows the latest error from the last 24 hours and links to the log viewer (**Ultimate Multisite → Activity Logs**). Open the link to read the full entry and the messages around it, and use them to troubleshoot problems such as failed host integrations. This is an admin notice, not a dashboard widget.

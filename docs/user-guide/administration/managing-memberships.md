@@ -15,6 +15,12 @@ On the Memberships page you can see a list of your customers and the products as
 
 Free memberships are treated as **lifetime** memberships. They do not receive an expiration date and will not expire automatically. If a free plan should end after a trial or fixed period, use a paid product with a trial, manually cancel the membership, or move the customer to another plan when their access should change.
 
+## Repeat Signups and Multiple Memberships
+
+When a customer who already has an active, trialing or on-hold membership signs up again, the result depends on **Enable Multiple Memberships per Customer** under Ultimate Multisite > Settings > Memberships (off by default). When it is off, the repeat signup is blocked. When it is on, the customer can hold additional memberships.
+
+When a no-card trial is restored, the membership keeps its trial timing and any applicable setup fees. Restoring it does not immediately replace the customer's existing subscription.
+
 Click on a membership to access the page where you can edit the membership details — billing info, site or visit limits, and more.
 
 ![Membership edit interface](/img/admin/membership-edit.png)

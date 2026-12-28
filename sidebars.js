@@ -82,10 +82,12 @@ const sidebars = {
        type: 'category',
        label: 'Host Integrations',
        items: [
+         'user-guide/host-integrations/bigscoots',
          'user-guide/host-integrations/closte',
          'user-guide/host-integrations/cloudflare',
          'user-guide/host-integrations/cloudways',
          'user-guide/host-integrations/cpanel',
+         'user-guide/host-integrations/directadmin',
          'user-guide/host-integrations/enhance',
          'user-guide/host-integrations/gridpane',
          'user-guide/host-integrations/hestia',

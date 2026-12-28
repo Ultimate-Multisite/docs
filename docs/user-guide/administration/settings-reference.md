@@ -15,6 +15,38 @@ The **Other Options** area appears under **Ultimate Multisite > Settings > Login
 |---|---|
 | **Enable Jumper** | Shows the Jumper quick navigation tool in the admin area. Use it to jump directly to Ultimate Multisite screens, network objects, and supported admin destinations. Disable it if you do not want this shortcut visible. |
 
+## Memberships: blocking
+
+These settings are under **Ultimate Multisite > Settings > Memberships**. See [Membership Expiration and Site Blocking](membership-expiration-and-site-blocking.md) for details.
+
+| Setting | Description |
+|---|---|
+| **Block Backend Access** | Off by default. Restricts wp-admin, admin-ajax and REST for sites with an inactive membership. |
+| **Backend Block Grace Period** | Days to wait before blocking the backend. |
+| **Destination** | Where site owners are sent: the Account page or a page on the main site. |
+| **Page** | The main-site page used when Destination is a page. |
+| **Message** | Message shown to site owners. Placeholders: `{site_title}`, `{site_url}`, `{plan_name}`, `{expiration_date}`, `{renew_url}`, `{account_url}`. |
+| **Block Sites on Downgrade** | Keep sites as is (default), block frontend, block backend, or block both for sites above the plan quota. Works since 2.22.0 and applies right after a plan change since 2.22.1. |
+
+:::warning
+Networks that already saved a blocking mode for **Block Sites on Downgrade** start enforcing it after updating to 2.22.0. Choose **Keep sites as is** to prevent blocking.
+:::
+
+## Single sign-on default
+
+Single sign-on (SSO) is **off by default** until an administrator enables it under **Ultimate Multisite > Settings > Login & Registration**. If the setting has never been saved, it falls back to off on both new and upgraded networks. A developer can override this behaviour with the SSO filter, so save the setting explicitly and check site-specific customizations if the observed state differs.
+
+SSO magic links also work for sites that use a direct custom domain.
+
+## MCP Adapter
+
+The **Enable MCP Adapter** setting is off by default. To use it you need:
+
+- WordPress 6.9 or newer.
+- The canonical MCP Adapter plugin, version 0.6.1 or newer, **network activated**.
+
+If any of these is missing, the settings page shows **MCP Adapter Unavailable** instead of the toggle. Update WordPress to version 6.9 or newer, and install, update, or network-activate the plugin as needed; plugin changes alone cannot make MCP available on an older WordPress version. Then reload the page.
+
 ## Error reporting and telemetry
 
 The previous error-reporting opt-in setting has been removed from the settings page. Anonymous telemetry is disabled and there is no UI toggle to enable it.

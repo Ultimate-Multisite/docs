@@ -43,4 +43,12 @@ Enter the payment page by clicking the **reference code**. On this page you have
 
 On the right column, you can alter the status of the payment. Changing it to **Completed** and **toggling the Activate Membership** option will enable your customer’s site and their membership will be active.
 
+The **Activate Membership?** toggle only appears when a pending payment is being set to **Completed** on a membership that is neither active nor trialing.
+
+What happens when you confirm a manual payment (Ultimate Multisite 2.20.0 and newer):
+
+- **Cancelled or expired memberships** are reactivated: the cancellation date is cleared and the reactivation hooks run.
+- **Add-on payments** activate the membership without extending the plan's billing period or changing its bill count.
+- **Upgrades** paid manually move the membership to the Manual gateway and turn off auto-renew on the previous gateway.
+
 ![Payment edit page with Status set to Completed and Activate Membership toggle](/img/admin/payment-activate-membership.png)

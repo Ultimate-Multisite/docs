@@ -13,6 +13,10 @@ This tutorial assumes you already have WordPress Multisite installed and configu
 
 Ultimate Multisite is available for free on [WordPress.org](https://wordpress.org/plugins/ultimate-multisite/).
 
+:::tip
+Want to try it first? From the plugin page on WordPress.org, you can open a live WordPress Playground preview of Ultimate Multisite before installing it. The preview site is temporary, so it isn't suited to testing live payments, email or custom domains.
+:::
+
 From your **Network Admin Dashboard**, go to **Plugins → Add New Plugin**.
 
 ![Network Admin Add New Plugin page](/img/installation/add-new-plugin.png)
@@ -57,6 +61,10 @@ The installer will create the necessary database tables and install the `sunrise
 
 ![Installation step showing database tables and sunrise.php](/img/installation/wizard-installation.png)
 
+### Recommended Plugins
+
+The wizard offers to install recommended plugins. If one cannot be installed, the wizard (2.22.0+) names it in a notice and shows a **Continue anyway** button, so you can finish setup without it and install the plugin manually later.
+
 ### Your Company
 
 Fill in your company information and set your default currency. This information will be used throughout your WaaS platform. Click **Continue** when done.
@@ -71,7 +79,7 @@ This step lets you install predefined templates, products, and other starter con
 
 ### Recommended Plugins
 
-Optionally install recommended companion plugins. Click **Install** to add them or skip to continue.
+Optionally install recommended companion plugins. Click **Install** and each selected plugin is installed and activated in one step. You can also skip to continue.
 
 ![Recommended plugins step](/img/installation/wizard-recommended-plugins.png)
 

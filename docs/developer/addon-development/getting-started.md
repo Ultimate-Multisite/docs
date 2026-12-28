@@ -393,6 +393,32 @@ add_filter('wu_should_create_domain_record_for_site', function($create, $site) {
 
 Host-provider integrations that listen to `wu_add_subdomain` can create provider-side DNS records when sites are created. If no integration is registered for that action, Ultimate Multisite skips the empty background job.
 
+## Extending the add-on catalog
+
+Since v2.18.0, the **Add-ons** admin page passes its catalog through the `wu_addons_list` filter, both for fresh remote data and for the cached catalog. The filter receives the array of catalog entries and the `Addons_Admin_Page` instance. Use it to decorate entries with local availability or entitlement information.
+
+```php
+add_filter('wu_addons_list', function ($addons, $page) {
+    if ( ! is_array($addons)) {
+        return $addons;
+    }
+
+    foreach ($addons as $key => $addon) {
+        // Entry shape comes from the remote catalog; objects are handled here.
+        if (is_object($addon) && 'my-addon' === ($addon->slug ?? '')) {
+            $addon->my_addon_licensed = my_addon_is_licensed();
+            $addons[ $key ]           = $addon;
+        }
+    }
+
+    return $addons;
+}, 10, 2);
+```
+
+Always return the array. Inspect an entry from your site first (for example with `error_log(print_r($addons, true))`), because entry fields come from the remote catalog. The cached catalog is stored for two days, but the filter runs on every load.
+
+For the `wu_domain_mapping_fallback` filter, which runs at sunrise, register it from your add-on's `sunrise.php`. See the [Hooks Reference](/developer/hooks).
+
 ## Next Steps
 
 - Review the [Hooks Reference](/developer/hooks) for available actions and filters

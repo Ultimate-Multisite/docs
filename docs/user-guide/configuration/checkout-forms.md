@@ -86,6 +86,12 @@ You can add as many steps and fields as you need. To display your products for y
 
 _**Note:** username, email, password, site title, site URL, order summary, payment, and submit button are mandatory fields to create a checkout form._
 
+### Existing accounts and repeat signups
+
+If someone enters the email address of an existing WordPress account at checkout, they must log in to that account first. Checkout never links an order to, or logs in as, an existing account just because the email matches, and it does not change that account's password. A new account is only created, and automatically logged in, when the email is not already in use.
+
+Whether a customer who already has an active, trialing or on-hold membership can sign up again is controlled by **Enable Multiple Memberships per Customer** under Ultimate Multisite > Settings > Memberships. It is off by default, so repeat signups are blocked. Turn it on to allow customers to hold more than one membership. Developers can still override the result per checkout with the `wu_allow_duplicate_signup` filter.
+
 While you are working on your checkout form, you can always use the Preview button to see how your clients will see the form. You can also alternate between view as an existing user or a visitor
 
 ![Checkout Form preview button](/img/config/checkout-form-preview-button.png)

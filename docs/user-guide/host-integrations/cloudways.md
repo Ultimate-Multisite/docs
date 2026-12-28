@@ -18,11 +18,13 @@ Cloudways is a managed cloud hosting platform that allows you to deploy WordPres
 The following constants must be defined in your `wp-config.php` file:
 
 ```php
-define('WU_CLOUDWAYS_EMAIL', 'your_cloudways_email');
-define('WU_CLOUDWAYS_API_KEY', 'your_api_key');
+define('WU_CLOUDWAYS_EMAIL', 'ssl_contact_email');
+define('WU_CLOUDWAYS_ACCESS_TOKEN', 'your_access_token');
 define('WU_CLOUDWAYS_SERVER_ID', 'your_server_id');
 define('WU_CLOUDWAYS_APP_ID', 'your_app_id');
 ```
+
+`WU_CLOUDWAYS_EMAIL` is only the contact address used for Let's Encrypt certificates. It is not used to authenticate with the Cloudways API.
 
 Optionally, you can also define:
 
@@ -30,14 +32,27 @@ Optionally, you can also define:
 define('WU_CLOUDWAYS_EXTRA_DOMAINS', 'comma,separated,list,of,domains');
 ```
 
+:::warning Upgrading from Ultimate Multisite 2.18 or earlier
+As of Ultimate Multisite v2.19.0, the integration uses **Cloudways API v2 access tokens**. Legacy API keys (`WU_CLOUDWAYS_API_KEY`) are no longer supported and cannot be converted automatically. If you already use the Cloudways integration:
+
+1. Create an access token as described in step 1 below.
+2. Replace the legacy API key constant in `wp-config.php` with `WU_CLOUDWAYS_ACCESS_TOKEN`, or enter the token in the integration's credentials step.
+3. Test the connection, then save.
+
+Until you do this, domain syncing and SSL requests to Cloudways fail.
+:::
+
 ## Setup Instructions
 
-### 1. Get Your Cloudways API Credentials
+### 1. Create a Cloudways Access Token
 
-1. Log in to your Cloudways dashboard
-2. Go to "Account" > "API Keys"
-3. Generate an API key if you don't already have one
-4. Copy your email and API key
+1. Sign in to Cloudways as the primary account owner
+2. Open **API Integration** from the profile menu
+3. Create an access token and choose an expiration period
+4. Copy the token when it is displayed. Cloudways does not show it again
+5. Decide which email address to use as the SSL contact
+
+Access tokens expire. Replace the token in Ultimate Multisite before it expires, or the integration stops syncing domains. If you limit the token to specific endpoints, make sure it can reach the operations the integration uses.
 
 ### 2. Get Your Server and Application IDs
 
@@ -52,8 +67,8 @@ define('WU_CLOUDWAYS_EXTRA_DOMAINS', 'comma,separated,list,of,domains');
 Add the following constants to your `wp-config.php` file:
 
 ```php
-define('WU_CLOUDWAYS_EMAIL', 'your_cloudways_email');
-define('WU_CLOUDWAYS_API_KEY', 'your_api_key');
+define('WU_CLOUDWAYS_EMAIL', 'ssl_contact_email');
+define('WU_CLOUDWAYS_ACCESS_TOKEN', 'your_access_token');
 define('WU_CLOUDWAYS_SERVER_ID', 'your_server_id');
 define('WU_CLOUDWAYS_APP_ID', 'your_app_id');
 ```
@@ -149,7 +164,8 @@ and the integration will start issuing per-domain certificates again.
 ## Troubleshooting
 
 ### API Connection Issues
-- Verify that your email and API key are correct
+- Verify that your access token is correct and has not expired or been revoked. Legacy API keys are rejected
+- If Cloudways reports a permissions error, review the token's limited-access endpoints
 - Check that your server and application IDs are correct
 - Ensure that your Cloudways account has the necessary permissions
 
