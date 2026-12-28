@@ -17,7 +17,7 @@ Results are retrieved in real time and injected into the assistant's context bef
 
 Internet search requires an API key from your chosen search provider. To configure it:
 
-1. Go to **Gratis AI Agent → Settings → Advanced**.
+1. Go to **AI Agent → Settings → Advanced**.
 2. Locate the **Internet Search Provider** dropdown and select either **Brave Search** or **Tavily**.
 3. Enter your API key in the corresponding field. Sign-up links are displayed next to each field.
 4. Click **Save Settings**.
@@ -31,7 +31,7 @@ Once the key is saved, the Internet Search ability is automatically available to
 1. Visit the [Brave Search API page](https://brave.com/search/api/).
 2. Sign up for a plan. A free tier is available with a monthly request limit.
 3. Copy your API key from the Brave Search developer dashboard.
-4. Paste it into the **Brave Search API Key** field in Gratis AI Agent settings.
+4. Paste it into the **Brave Search API Key** field in AI Agent settings.
 
 ### Usage Limits
 
@@ -46,7 +46,7 @@ Superdav AI Agent v1.10.0 adds **Tavily** as an alternative internet search prov
 1. Visit the [Tavily API page](https://tavily.com/).
 2. Sign up for an account. A free tier is available with a monthly request limit.
 3. Copy your API key from the Tavily dashboard.
-4. Paste it into the **Tavily API Key** field in Gratis AI Agent settings.
+4. Paste it into the **Tavily API Key** field in AI Agent settings.
 
 ### Usage Limits
 
