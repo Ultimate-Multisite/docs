@@ -5,7 +5,7 @@ sidebar_position: 25
 
 # Customer Feedback & Issue Reporting
 
-Gratis AI Agent v1.5.0 introduces a built-in feedback and issue reporting system that lets end users flag unhelpful responses and report problems directly from the chat interface. This system includes consent management, an automated reporting command, and AI-assisted triage on the backend.
+SD AI Agent includes a built-in feedback and issue reporting system that lets end users flag unhelpful responses and report problems directly from the chat interface. This system includes consent management, an automated reporting command, and AI-assisted triage on the backend.
 
 ## Thumbs-Down Button
 
@@ -32,6 +32,10 @@ At the end of a conversation, the assistant may display an **auto-prompt feedbac
 
 This banner appears automatically based on conversation length and outcome heuristics. It links to the same feedback flow as the thumbs-down button. Users can dismiss the banner without providing feedback.
 
+## Prompt After a Job That Missed Its Goal
+
+When a completed job did not achieve the outcome the user asked for, the assistant shows a prompt offering to report it. The prompt does not send anything by itself. If the user chooses to report, they go through the same Feedback Consent Modal as the thumbs-down button, review what will be shared, and must confirm before any data is submitted. They can dismiss the prompt without reporting.
+
 ## /report-issue Slash Command
 
 Users can trigger the feedback flow directly by typing `/report-issue` in the chat input. This command:
@@ -54,7 +58,7 @@ This reduces manual review time by surfacing the most critical issues first.
 
 ## Settings > Advanced {#settings-advanced}
 
-To enable the feedback backend, configure the following fields under **Gratis AI Agent → Settings → Advanced**:
+To enable the feedback backend, configure the following fields under **AI Agent → Settings → Advanced**:
 
 | Field | Description |
 |---|---|

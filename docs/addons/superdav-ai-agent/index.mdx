@@ -9,7 +9,7 @@ import AddonBanner from '@site/src/components/AddonBanner';
 
 # Superdav AI Agent
 
-Superdav AI Agent is an advanced WordPress AI assistant that extends Gratis AI Agent with theme-aware skills, enhanced internet search capabilities, site builder features, customer-facing chat modes, documentation knowledge imports, and optional automation integrations. Version 1.19.0 adds static documentation knowledge imports, anonymous public chat, embeddable documentation chat widgets, customer simple chat mode, a customer chat setup tool, and calendar SMS reminder setup/orchestration on top of the v1.18.0 calendar, approval, notification, managed-service, and Advanced companion workflows.
+SD AI Agent (formerly Superdav AI Agent) is a standalone WordPress AI assistant with theme-aware skills, internet search, site builder features, customer-facing chat modes, documentation knowledge imports, and optional automation integrations. It does not require or extend Gratis AI Agent. Version 1.23.0 adds managed two-way voice, permission-gated speech in embedded public chat, WhatsApp and Telegram notifications, opt-in Monitor automations, privacy-safe Customer Conversations review, conversation Trash, and a free Advanced companion installed and updated through the SD AI update server.
 
 ## Key Features
 
@@ -38,28 +38,38 @@ Superdav AI Agent is an advanced WordPress AI assistant that extends Gratis AI A
 - **Customer simple chat mode** — present a focused customer-facing assistant with simplified controls and safer defaults
 - **Customer chat setup tool** — guide administrators through the settings needed for a public or customer-facing assistant
 - **Calendar SMS reminder orchestration** — configure calendar-driven text-message reminders with approval, mapping, and deduplication controls
-- **Advanced companion package** — separately distributed trusted-developer tools for filesystem, database, WP-CLI, REST dispatcher, plugin builder, git snapshot, user-management, and benchmark workflows
+- **Two-way voice** — talk to the assistant and hear replies using managed speech recognition and text-to-speech
+- **Public chat speech** — optional speech in embedded public chat, available only when the visitor grants microphone permission
+- **WhatsApp and Telegram notifications** — optional automation notification channels, available once configured
+- **Monitor automations** — opt-in automations that wake on site events
+- **Customer Conversations review** — privacy-safe review of customer chats with a configurable retention period
+- **Conversation Trash** — deleted conversations move to Trash and can be restored until the retention period ends
+- **Advanced companion** — free trusted-developer tools for filesystem, database, WP-CLI, REST dispatcher, plugin builder, git snapshot, user-management, and benchmark workflows, installed separately and updated from the SD AI update server
 
 ## Requirements
 
-- WordPress 6.0 or higher
-- PHP 8.1 or higher
+- WordPress 7.0 or higher
+- PHP 8.2 or higher
 - WordPress Multisite (network-activated) or single-site installation
-- An active AI provider connector plugin (Anthropic, OpenAI, or compatible)
-- Gratis AI Agent v1.9.0 or higher (Superdav AI Agent extends Gratis AI Agent)
+- Either the included SD AI service or an AI provider connector (Anthropic, OpenAI, or compatible)
+
+Gratis AI Agent is not required.
 
 ## Installation
 
 1. Upload the plugin files to `/wp-content/plugins/superdav-ai-agent`
 2. Activate the plugin through the **Plugins** screen in WordPress
-3. Ensure Gratis AI Agent is also activated
-4. Navigate to **Gratis AI Agent → Settings** and configure your internet search provider, managed Superdav service connection, Google Calendar, TextBee credentials, public chat mode, customer chat widget, or documentation import sources as needed
+3. Navigate to **AI Agent → Settings** and configure your internet search provider, managed service connection, Google Calendar, TextBee, WhatsApp or Telegram notifications, public chat mode, customer chat widget, or documentation import sources as needed
 
-The WordPress.org package contains the core Superdav AI Agent features. The Advanced companion package is built and distributed separately for environments where trusted developer tools are explicitly installed and authorised.
+The plugin's admin menu is **AI Agent**, with Chat, Abilities, Changes, Customer Conversations, and Settings.
+
+### Installing Advanced
+
+Advanced is a free companion plugin for trusted-developer tools. It is not sold through the WooCommerce Marketplace. An administrator installs it separately from sdaiagent.com after confirming the install, and it then updates from the SD AI WordPress update server like any other plugin. Install it only on sites where administrators explicitly trust the agent with developer tooling.
 
 ## Quick Start
 
-Once activated, Superdav AI Agent automatically enhances your Gratis AI Agent installation with theme-aware skills and additional capabilities. Open the **Gratis AI Agent** panel in the WordPress admin sidebar to use internal assistant features, or use the customer chat setup tool when you want a public or customer-facing assistant.
+Once activated, open **AI Agent → Chat** in the WordPress admin to use the assistant, or use the customer chat setup tool when you want a public or customer-facing assistant.
 
 **Example instructions:**
 
@@ -110,7 +120,7 @@ See [Theme-Aware Skills](../../user-guide/configuration/theme-aware-skills) for 
 
 ## Internet Search Providers
 
-Superdav AI Agent v1.10.0 adds **Tavily** as an alternative to Brave Search for internet search queries. Both providers offer real-time search results and can be configured in **Gratis AI Agent → Settings → Advanced**.
+Superdav AI Agent v1.10.0 adds **Tavily** as an alternative to Brave Search for internet search queries. Both providers offer real-time search results and can be configured in **AI Agent → Settings → Advanced**.
 
 | Provider | Features | Setup |
 |---|---|---|
@@ -182,7 +192,7 @@ See [Tools and Configuration](./theme-builder/tools.md) for information about av
 
 ## Configuration
 
-All settings are under **Gratis AI Agent → Settings** in the WordPress admin. Superdav AI Agent adds the following configuration options:
+All settings are under **AI Agent → Settings** in the WordPress admin. Features marked *opt-in* are off until an administrator enables them.
 
 | Setting | Description |
 |---|---|
@@ -194,12 +204,49 @@ All settings are under **Gratis AI Agent → Settings** in the WordPress admin. 
 | **Static Documentation Sources** | Add documentation URLs or sources that should be imported into the assistant knowledge base |
 | **Public / Customer Chat Mode** | Enable anonymous public chat, customer simple chat mode, and the embeddable docs chat widget |
 | **Calendar SMS Reminder Setup** | Connect calendar selections, contact mappings, approvals, and SMS settings for reminder orchestration |
+| **Speech** | Two-way voice, available when managed speech is configured; public chat speech is opt-in and needs visitor microphone permission |
+| **WhatsApp / Telegram** | Opt-in notification channels, available once credentials are configured |
+| **Monitor automations** | Opt-in; off by default |
+| **Customer Conversations retention** | 7 days by default, adjustable from 1 to 90 |
+| **Trash retention** | How long trashed conversations are kept before permanent deletion |
 
-## Advanced Companion Package
+## Voice and Speech
 
-Superdav AI Agent v1.18.0 adds a separately distributed Advanced companion package for trusted developer workflows. These capabilities are not bundled in the WordPress.org core package. Install the companion package only on sites where administrators explicitly trust the agent to access developer tooling.
+SD AI Agent supports two-way voice conversations using managed speech recognition and text-to-speech. Speech is available once the managed service is connected.
+
+In embedded public chat, speech is opt-in and permission-gated: an administrator enables it for the widget, and each visitor must grant microphone access in their browser before voice input is used. Visitors who decline can keep using text chat.
+
+## WhatsApp and Telegram Notifications
+
+Automations can send notifications through WhatsApp and Telegram in addition to email and TextBee SMS. These channels are not active by default. Configure credentials under **AI Agent → Settings**, then choose the channel in the automation. Approval gates still apply before sensitive messages are sent.
+
+## Monitor Automations
+
+Monitor automations are opt-in. When enabled, they wake in response to site events instead of running only on a schedule, and then review the event and act within the automation's approval settings. Leave Monitor off if you only need scheduled automations.
+
+## Customer Conversations Review
+
+**AI Agent → Customer Conversations** lets administrators review public and customer chats with privacy safeguards. Conversation content is kept for 7 days by default; you can set retention from 1 to 90 days. Expired conversations are removed automatically. Review only what you need to improve answers, and tell visitors in your privacy policy that chats may be reviewed.
+
+## Conversation Trash
+
+Deleting a conversation moves it to Trash instead of removing it immediately. You can restore it from Trash until the Trash retention period ends, after which it is permanently deleted. The retention period is a setting.
+
+## Advanced Companion
+
+Advanced is a free companion for trusted developer workflows. It is not bundled with the core plugin and is not distributed through the WooCommerce Marketplace. See [Installing Advanced](#installing-advanced).
 
 Advanced tools include filesystem operations, database access, WP-CLI, REST dispatcher workflows, plugin builder utilities, git snapshots, user-management helpers, and benchmark tooling. Keep these tools limited to trusted administrators and review approval-gate configuration before enabling them on production sites.
+
+## Improvements in v1.23.0
+
+- **New:** two-way voice with managed speech recognition and text-to-speech, including permission-gated speech in embedded public chat
+- **New:** WhatsApp and Telegram notification channels for automations
+- **New:** opt-in Monitor automations that wake from events, and privacy-safe review of customer conversations
+- **New:** free Advanced companion installed and updated through the SD AI WordPress update server
+- **Improved:** conversation Trash, a prompt to report completed jobs that failed, and reversible block edits with fewer unnecessary confirmations
+- **Improved:** scheduled automations, multisite jobs, client-tool recovery, and long-running provider retries resume more reliably
+- **Fixed:** setup, generated-site, contact-form mail, stock-image, Wikimedia attribution, Gutenberg nesting, editor history, and image-import edge cases
 
 ## Improvements in v1.19.0
 
