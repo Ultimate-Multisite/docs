@@ -18,9 +18,8 @@ widgets, adjust their settings, or replace the surrounding layout with your own.
 :::important Release compatibility
 The screenshots and verification use the native-block repairs from
 [plugin PR #2133](https://github.com/Ultimate-Multisite/ultimate-multisite/pull/2133),
-merged to `main` after v2.19.0 and shipping in the next release:
-styled iframe previews, correctly typed settings, and early detection of settings
-inside Groups/Columns. Use a release that includes them on production.
+released in v2.20.0: styled iframe previews, correctly typed settings, and early
+detection of settings inside Groups/Columns. Use v2.20.0 or later on production.
 The block editor shows sample preview data, not the account of the administrator
 editing the page. Test the published page as a customer before launch.
 
@@ -28,9 +27,9 @@ editing the page. Test the published page as a customer before launch.
 block calls a gateway method that does not exist. The editor preview looks normal,
 because its sample membership has no gateway, but the published page breaks with
 `Call to undefined method WP_Ultimo\Gateways\Free_Gateway::get_title()` for any
-customer whose membership has a payment gateway, including Free. Plugin PR #2133
-fixes it. Until you run a release that includes it, leave the Payment Methods block
-off the page.
+customer whose membership has a payment gateway, including Free. It is fixed in
+v2.20.0. On v2.19.0 or earlier, update, or leave the Payment Methods block off the
+page until you do.
 :::
 
 ## 1. Insert the native account blocks
@@ -216,9 +215,9 @@ gateway and network settings before launch.
 | Symptom | Check |
 | --- | --- |
 | You can only find Shortcode, not Membership/My Sites | Confirm Ultimate Multisite is active and you are editing a main-site page; check editor restrictions and browser errors. |
-| Preview is plain unstyled text | Use the release with iframe preview styling; the widget framework must load in the editor canvas, not just its parent admin window. |
+| Preview is plain unstyled text | Use v2.20.0 or later for iframe preview styling; the widget framework must load in the editor canvas, not just its parent admin window. |
 | A setting changes, then disappears after saving | Check block attribute types and release compatibility. Number controls must save integers, toggles booleans, and page selections strings. |
-| A Group/Columns Checkout uses the wrong form | Use the release that extracts nested block settings during early setup; verify its selected form after reload. |
+| A Group/Columns Checkout uses the wrong form | Use v2.20.0 or later, which extracts nested block settings during early setup; verify its selected form after reload. |
 | Preview has different data from the published page | Expected: editor previews use sample data. Inspect the customer view in a separate signed-in browser. |
 | My Sites disappears after Manage | The selected Site view replaces the chooser. Use the Your Sites breadcrumb to return. |
 | Change uses the other example's checkout | There is one network-wide Default Membership Update Page. Select the desired published checkout page there. |
