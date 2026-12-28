@@ -40,3 +40,30 @@ If you've customized an email template and want to revert to the default content
 2. **Reset via the tool** — Use the **Reset & Import** tool, toggle the **Reset** option, and select the emails you want to reset
 
 The Reset option is preferred as it preserves send metrics and other metadata while restoring the default content.
+
+## Configuring OCI Email Delivery
+
+Ultimate Multisite can use Oracle Cloud Infrastructure (OCI) Email Delivery to create email domains, request DKIM, and provide the DNS records needed for transactional email. Create an OCI IAM user that can manage Email Delivery domains and DKIM in the target compartment.
+
+In the Network Admin, go to **Ultimate Multisite > Settings > Integrations**, find **Oracle OCI Email Delivery Integration**, and click **Configuration**. Click **Activate**, then **Continue** to reach the configuration form. Enter the required values there, or define the following constants in the network's `wp-config.php` file immediately above the `/* That's all, stop editing! Happy publishing. */` line:
+
+```php
+define('WU_OCI_TENANCY_OCID', 'your-tenancy-ocid');
+define('WU_OCI_USER_OCID', 'your-user-ocid');
+define('WU_OCI_KEY_FINGERPRINT', 'your-api-key-fingerprint');
+define('WU_OCI_PRIVATE_KEY', 'your-pem-private-key');
+define('WU_OCI_COMPARTMENT_OCID', 'your-compartment-ocid');
+```
+
+These are placeholders only. Store the actual credentials securely and never commit them to a repository. The API private key is the PEM key associated with the OCI user's API signing key, not an SMTP password.
+
+The following constants are optional:
+
+- `WU_OCI_REGION` — the Email Delivery region; defaults to `eu-zurich-1`. Use the same region as your SMTP configuration.
+- `WU_OCI_EMAIL_SPF_INCLUDE` — an SPF include override; defaults to `rp.oracleemaildelivery.com`.
+- `WU_OCI_EMAIL_DOMAIN_ENDPOINT` — an advanced override for the generated Email Delivery API endpoint.
+- `WU_OCI_EMAIL_APPROVED_SENDER_LOCAL_PART` — the approved sender name before `@`; defaults to `support`.
+
+After entering the values in the configuration form, click **Test Configuration →**. The wizard saves the credentials and opens **Testing the Integration**, where it sends a test API call. Once the test succeeds, verify a transactional email domain and publish the SPF, DKIM, and DMARC records returned by OCI.
+
+If the domain already has an SPF TXT record, merge OCI's `include:` value into that record rather than creating a second SPF record. Before adding the DMARC record, check `_dmarc` for an existing TXT or CNAME record. Retain the existing DMARC policy and add OCI's supplied DMARC record only when no DMARC record exists; publishing multiple DMARC policies makes DMARC validation fail. SMTP credentials are configured separately in OCI IAM and in your server's mail transport.

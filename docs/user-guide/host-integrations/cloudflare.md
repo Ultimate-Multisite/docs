@@ -75,6 +75,14 @@ The integration enhances the DNS record display in the Ultimate Multisite admin 
 2. Displaying whether records are proxied or not
 3. Showing additional information about the DNS records
 
+### Transactional Email DNS Records
+
+When a configured transactional email provider verifies a domain, Ultimate Multisite can publish the provider's DNS records to Cloudflare. In **Ultimate Multisite > Settings > Emails**, **Publish transactional email DNS records in Cloudflare** is on by default.
+
+Automatic publication requires the Cloudflare integration to be enabled, an API token with **Zone:Read** and **DNS:Edit** access, and a matching active Cloudflare zone. Ultimate Multisite then creates or updates the provider's SPF and DKIM records. It merges new SPF includes into an existing SPF TXT record so that the domain does not end up with multiple SPF records.
+
+**Preserve existing Cloudflare DMARC records** is also on by default. Leave it enabled to keep an existing `_dmarc` TXT or CNAME record; a provider-supplied DMARC record is created only when one does not already exist. Turn off automatic publication if DNS changes must go through a separate review process, then publish the provider's records manually.
+
 ## Cloudflare Custom Hostnames
 
 **Cloudflare Custom Hostnames** (previously called "Cloudflare for SaaS") is a Cloudflare feature that allows your customers to use their own domains with SSL on your multisite network. It is the recommended approach for domain-mapped multisite installations that use Cloudflare, because Cloudflare manages the SSL certificate issuance and renewal for each custom domain automatically.

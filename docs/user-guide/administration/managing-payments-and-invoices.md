@@ -19,7 +19,7 @@ Here's a full view of the payment settings page:
 
 In the general settings you can configure:
 
-- **Currency** — The default currency used for transactions
+- **Currency** — The default currency used for transactions. The supported choices include **Iranian Toman (IRT)**.
 - **Currency Position** — Where the currency symbol appears (before/after the amount)
 
 ![Payment gateway settings](/img/admin/settings-payments-options.png)

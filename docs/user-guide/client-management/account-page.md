@@ -124,11 +124,15 @@ After clicking **Next Step** , your customers can add their custom domain name a
 
 After clicking on **Add Domain** , the domain will be added to your customer's account. All they need to do now is changing the DNS records of this custom domain on their domain registrar.
 
-### Signing In With a Passkey:
+### Signing In Without a Password:
 
-When **Use Passwordless Login** is on (**Ultimate Multisite > Settings > Login & Registration**), the login form asks for an email address and offers a **Sign in with a passkey** button. Since v2.19.0, customers do not need to type a username or email first: they click the button and pick one of the passkeys saved on their device, and the browser's own prompt (fingerprint, face or device PIN) signs them in.
+<a id="signing-in-with-a-passkey"></a>
 
-If a customer has no passkey, or their browser does not support them, they can use **Email me a login code** and enter the 6-digit code sent to their inbox. Customers can create their first passkey from the prompt on the checkout "Thank you" page. See [The Registration Flow](../configuration/the-registration-flow.md#passwordless-checkout-v2190).
+Passwordless login is available in Ultimate Multisite 2.14.0 and newer. It is off by default. Turn on **Use Passwordless Login** under **Ultimate Multisite > Settings > Login & Registration** to let customers sign in with either a passkey or a one-time code sent to their email address.
+
+The login form initially asks for the customer's email address. Customers with a saved passkey can choose **Sign in with a passkey** and use their browser's fingerprint, face, or device-PIN prompt. Since v2.19.0, they can also choose a saved passkey without entering a username or email address first.
+
+If a customer has no passkey, or their browser does not support them, they can use **Email me a login code** and enter the 6-digit code sent to their inbox. Customers can create their first passkey from the prompt on the checkout "Thank you" page. See [The Registration Flow](../configuration/the-registration-flow.md#passwordless-login-and-checkout-v2140).
 
 ### Changing Password:
 
