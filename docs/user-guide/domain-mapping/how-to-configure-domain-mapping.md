@@ -150,11 +150,21 @@ The user can then click **Next Step** and proceed to add the custom domain name.
 
 Click to **Add Domain** will start the process of verifying and fetching the DNS information of the custom domain.
 
+### Primary domain redirects
+
+When a site has a primary mapped domain, visitors who reach the site on another of its addresses are redirected to the primary domain. Since v2.18.0 this is a permanent **HTTP 301** redirect by default, so search engines transfer the ranking of the old URL to the primary domain. Developers can change the status with the `wu_primary_domain_redirect_status` filter (301, 302, 303, 307 or 308 are accepted; any other value falls back to 301).
+
+### DNS diagnostics and nameservers
+
+The DNS check shown for a domain only reads public DNS records. It never changes DNS settings. It also displays the domain's nameservers, which helps you see where its DNS is managed before asking a customer to change records.
+
+Add-ons that keep mappings outside the main mapping table can supply them through the generated [`wu_domain_mapping_fallback`](/developer/hooks) filter.
+
 ### About Domain Syncing
 
 Domain Syncing is a process where Ultimate Multisite adds the custom domain name to your hosting account as an add-on domain **for the domain mapping to work**.
 
-Domain syncing automatically happens if your hosting provider has integration with the Ultimate Multisite domain mapping feature. Currently, these hosting providers are _Runcloud, Closte, WP Engine, Gridpane, WPMU Dev, Cloudways, Cpanel,_ and _DirectAdmin_ (see the [DirectAdmin integration guide](../host-integrations/directadmin.md)).
+Domain syncing automatically happens if your hosting provider has integration with the Ultimate Multisite domain mapping feature. Currently, these hosting providers are _Runcloud, Closte, WP Engine, Gridpane, WPMU Dev, Cloudways, Cpanel, BigScoots_ (see the [BigScoots integration guide](../host-integrations/bigscoots.md)), and _DirectAdmin_ (see the [DirectAdmin integration guide](../host-integrations/directadmin.md)).
 
 When a host-provider integration is active, Ultimate Multisite can also enqueue the provider-side DNS or subdomain creation task for newly created sites. If no integration is listening for that task, the background job is skipped to avoid no-op queue entries. DNS and SSL checks for mapped domains continue to run through the normal domain-stage process.
 

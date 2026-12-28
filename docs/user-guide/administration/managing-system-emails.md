@@ -21,6 +21,30 @@ You can also edit individual email templates using the system email editor:
 
 ![System email editor](/img/admin/system-email-editor.png)
 
+## Email Options
+
+Each system email has its own options in the email editor (available since v2.18.0).
+
+### Delayed sending
+
+Turn on **Schedule?** to delay an email by a number of hours or days after its event. Delayed emails are queued and checked again when they are due, so they use the membership's current details, and are skipped if the customer no longer matches the product filter.
+
+### Product targeting
+
+Use **Products** to limit an email to customers with certain products, for example to send a welcome series only to free trials:
+
+- **Send for all products** (default)
+- **Only for the selected products**
+- **For all products except the selected ones**
+
+### Trial or Membership Expiring event
+
+The **Trial or Membership Expiring** event fires for free trials and for memberships that do not renew automatically. Choose when it fires with **Days to Expire** under **Ultimate Multisite → Settings → Emails**. For example, 3 fires once in the 3 days before the end, and 0 fires when it ends. Memberships are checked hourly.
+
+### Network name subject prefix
+
+**Start the Subject with the Network Name?** is on by default and sends the subject as "Network Name - Subject". Turn it off per email when the email speaks for a different brand, such as a subsite with its own name.
+
 ## Importing New Email Templates
 
 New Ultimate Multisite versions and add-ons may register new email templates. To prevent conflicts, new templates are not automatically added — you need to import them manually.

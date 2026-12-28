@@ -77,6 +77,60 @@ add_filter('wu_trusted_proxies', function ($proxies) {
 
 The filter receives an array of IP addresses or CIDR ranges and must return one. Return an empty array to always use `REMOTE_ADDR`.
 
+## Provisioning Progress and Custom Pipelines
+
+Since v2.18.0, the checkout thank-you page can show customers step-by-step provisioning progress with an estimated completion time. The enhancement is opt-in and is off by default. Enable it with the `wu_checkout_provisioning_enabled` filter, which receives the membership and payment:
+
+```php
+add_filter('wu_checkout_provisioning_enabled', '__return_true');
+```
+
+Ultimate Multisite ships a `site` pipeline (queued, creating, copy files, copy data, configuring, finishing). Register your own pipelines with `wu_provisioning_pipelines`. Pipeline and step keys must match `[a-z0-9][a-z0-9_-]*` (up to 64 characters). `duration` is the default estimate in seconds, used until the install has recorded enough real runs.
+
+```php
+add_filter('wu_provisioning_pipelines', function ($pipelines) {
+    $pipelines['crm-sync'] = [
+        'label' => __('CRM sync', 'my-addon'),
+        'steps' => [
+            'queued'   => ['label' => __('Waiting to start', 'my-addon'), 'duration' => 2],
+            'exporting' => ['label' => __('Exporting your data', 'my-addon'), 'duration' => 10],
+            'done'     => ['label' => __('Finishing up', 'my-addon'), 'duration' => 2],
+        ],
+    ];
+
+    return $pipelines;
+});
+```
+
+Report progress for a membership with these functions:
+
+| Function | Purpose |
+|----------|---------|
+| `wu_provisioning_progress_start($membership, $pipeline, $args)` | Starts a run. `$args` accepts `template`, `step`, `at`, `queue_ahead` and `restart`. A running record of the same pipeline is kept, so it is safe to call from several places. |
+| `wu_provisioning_progress_step($membership, $step, $args)` | Moves to a later step. It never rewinds. Pass `retrying` to tell the customer the step is being retried. |
+| `wu_provisioning_progress_complete($membership)` | Completes the run and records its timings, which improve later estimates. Runs that were retried are not recorded. |
+| `wu_provisioning_progress_fail($membership, $args)` | Marks the run as failed. `error` is a short machine-readable reason and is never shown verbatim. |
+| `wu_get_provisioning_progress($membership)` | Returns the customer-safe payload (step x of y, ETA, percent). Filter it with `wu_provisioning_progress_payload`. |
+| `wu_with_provisioning_progress($membership, $callback)` | Runs a callback with the run open, so deep code can call `wu_provisioning_progress_step_current($step, $pipeline)` without the membership. |
+
+```php
+wu_provisioning_progress_start($membership, 'crm-sync', ['template' => '12']);
+wu_provisioning_progress_step($membership, 'exporting');
+wu_provisioning_progress_complete($membership);
+```
+
+Actions `wu_provisioning_progress_started`, `wu_provisioning_progress_completed` and `wu_provisioning_progress_failed` fire with the membership ID and the record. See the [Hooks Reference](/developer/hooks).
+
+### Signed site handoff
+
+When a checkout form's after-checkout action is **redirect to site**, the thank-you page can send the customer to their new site already signed in. The handoff uses a signed, single-use link that expires after at most 120 seconds, and needs Ultimate Multisite's SSO feature to be enabled. Tune it with these filters:
+
+- `wu_checkout_handoff_token_lifetime`: lifetime in seconds. Values are capped at 120.
+- `wu_checkout_handoff_enforce_ip`: return `true` to also require the same client IP (default `false`).
+- `wu_checkout_handoff_login` (action): fires after a customer is logged in through a handoff, with the user ID and site ID.
+
+The core SSO handler creates the link (`generate_checkout_handoff_url($user_id, $site_id, $landing_path)` on the Magic Link class). Its signing and verification internals are not a stable public API, so integrate through the filters and action above.
+
 ## Next Steps
 
 - [Custom Gateway Development](./custom-gateway) — Build your own payment gateway
