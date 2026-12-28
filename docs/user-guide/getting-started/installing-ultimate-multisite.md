@@ -13,6 +13,10 @@ This tutorial assumes you already have WordPress Multisite installed and configu
 
 Ultimate Multisite is available for free on [WordPress.org](https://wordpress.org/plugins/ultimate-multisite/).
 
+:::tip
+Want to try it first? From the plugin page on WordPress.org, you can open a live WordPress Playground preview of Ultimate Multisite before installing it. The preview site is temporary, so it isn't suited to testing live payments, email or custom domains.
+:::
+
 From your **Network Admin Dashboard**, go to **Plugins → Add New Plugin**.
 
 ![Network Admin Add New Plugin page](/img/installation/add-new-plugin.png)
